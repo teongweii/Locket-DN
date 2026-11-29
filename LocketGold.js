@@ -1,60 +1,153 @@
-#!name=Locket Gold VIP - twodn
-#!desc=Mở khóa Locket Gold VIP + AI Filter + Photobooth. Hỗ trợ bởi Two1710.
-#!author=Two1710
-#!howtouse=Shadowrocket
+/**
+ * =============================================================================
+ *   🚀 LOCKET GOLD VIP - REVENUECAT SUBSCRIPTION MODIFIER
+ * =============================================================================
+ */
 
-[General]
-bypass-system = true
-skip-proxy = 127.0.0.1, 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, localhost, *.local, *.crashlytics.com
-tun-excluded-routes = 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12
-dns-server = 1.1.1.1, 8.8.8.8
-ipv6 = false
+let obj = {};
+try {
+  obj = JSON.parse($response.body || '{}');
+} catch (e) {
+  obj = {};
+}
 
-[Rule]
-# CHẶN SẠCH QUIC/HTTP3: UDP 443 (cú pháp DOMAIN+UDP không ăn trên luồng UDP thô → ép TCP)
-AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-# Chặn QUIC/HTTP3 (UDP) để ép app dùng TCP → Shadowrocket MITM mới chặn được
-# (nếu không, generateFilteredImage đi qua QUIC → script không chạy → vẫn đòi Gold)
-AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,api.revenuecat.com),(PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,api.rc-backup.com),(PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,api.locketcamera.com),(PROTOCOL,UDP)),REJECT
-AND,((DOMAIN-SUFFIX,locketcamera.com),(PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,us-central1-locket-4252a.cloudfunctions.net),(PROTOCOL,UDP)),REJECT
-FINAL,DIRECT
+obj.subscriber = obj.subscriber || {};
 
-[Host]
-# Chặn realtime config để Locket không push config đè lên bản mình đã sửa
-firebaseremoteconfigrealtime.googleapis.com = 0.0.0.0
+const purchaseDate = "2024-05-18T08:30:00Z";
+const expiresDate = "2099-12-31T23:59:59Z";
 
-[Header Rewrite]
-^https?:\/\/api\.(revenuecat|rc-backup)\.com\/.+ header-del x-revenuecat-etag
-^https?:\/\/api\.(revenuecat|rc-backup)\.com\/.+ header-del X-RevenueCat-ETag
-^https?:\/\/api\.(revenuecat|rc-backup)\.com\/.+ header-del if-none-match
-^https?:\/\/api\.(revenuecat|rc-backup)\.com\/.+ header-del If-None-Match
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del if-none-match
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del If-None-Match
+// Thông báo bản quyền
+obj.Attention = "Locket Gold VIP - Kích hoạt thành công!";
 
-[Script]
-# === CORE: Mở khóa Gold VIP ===
-revenuecat = type=http-response, pattern=^https?:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers|receipts), script-path=https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/locketgold/locketgold.js?v=20261118_v14, requires-body=true, max-size=-1, timeout=60
+const subInfo = {
+  "auto_resume_date": null,
+  "display_name": "locket_1600_1y",
+  "is_sandbox": false,
+  "ownership_type": "PURCHASED",
+  "billing_issues_detected_at": null,
+  "management_url": "https://apps.apple.com/account/subscriptions",
+  "period_type": "normal",
+  "price": {
+    "amount": 399000,
+    "currency": "VND"
+  },
+  "expires_date": expiresDate,
+  "grace_period_expires_date": null,
+  "refunded_at": null,
+  "unsubscribe_detected_at": null,
+  "original_purchase_date": purchaseDate,
+  "purchase_date": purchaseDate,
+  "store": "app_store",
+  "store_transaction_id": "2000001108724193"
+};
 
-# === CORE: Xóa ETag cache ===
-deleteHeader = type=http-request, pattern=^https?:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers|receipts), script-path=https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/locketgold/deleteHeader.js?v=20261118_v14, timeout=60
-deleteHeader_rc = type=http-request, pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/[^\/]+\/.+, script-path=https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/locketgold/deleteHeader.js?v=20261118_v14, timeout=60
+const entitlementInfo = {
+  "grace_period_expires_date": null,
+  "purchase_date": purchaseDate,
+  "original_purchase_date": purchaseDate,
+  "product_identifier": "locket_1600_1y",
+  "expires_date": expiresDate,
+  "ownership_type": "PURCHASED",
+  "store": "app_store"
+};
 
-# === CORE: Firebase Remote Config unlock ===
-locket_rc = type=http-response, pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/[^\/]+\/.+, script-path=https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/locketgold/locket_remote.js?v=20261118_v14, requires-body=true, max-size=-1, timeout=60
+obj.subscriber.first_seen = purchaseDate;
+obj.subscriber.original_purchase_date = purchaseDate;
+obj.subscriber.management_url = "https://apps.apple.com/account/subscriptions";
+obj.subscriber.subscriptions = obj.subscriber.subscriptions || {};
+obj.subscriber.entitlements = obj.subscriber.entitlements || {};
 
-# === CORE: Badge Gold + Moment Unlocker ===
-locket_badge = type=http-request, pattern=^https:\/\/api\.locketcamera\.com\/changeProfileInfo, script-path=https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/locketgold/locket_profile.js?v=20261118_v14, timeout=60
-locket_user = type=http-response, pattern=^https:\/\/api\.locketcamera\.com\/.+, script-path=https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/locketgold/locket_profile.js?v=20261118_v14, requires-body=true, max-size=-1, timeout=60
+// Mở khóa toàn bộ các mã gói sản phẩm của Locket
+const products = [
+  "locket_1600_1y",
+  "locket_399_1m_only",
+  "locket_gold_yearly",
+  "locket_gold_monthly",
+  "locket_gold",
+  "locket_3600_1y",
+  "locket_4900_1m",
+  "gold_yearly",
+  "gold_monthly",
+  "locket_ai_yearly",
+  "locket_ai_monthly"
+];
+products.forEach(p => {
+  obj.subscriber.subscriptions[p] = subInfo;
+});
 
-# === AI FILTER: Unblur native AI filter của Locket (ai_anime, ai_ghibli...) ===
-locket_filter_fix = type=http-request, pattern=^https?:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/.*generateFilteredImage, script-path=https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/locketfilter_andanh447.js?v=20261119_v5a, requires-body=true, max-size=-1, timeout=60
+// Mở khóa toàn bộ các Entitlements để không bị dính Paywall "Mở khóa bằng Locket Gold"
+const entitlements = [
+  "Gold",
+  "gold",
+  "Locket Gold",
+  "locket_gold",
+  "pro",
+  "Pro",
+  "vip",
+  "VIP",
+  "premium",
+  "Premium",
+  "camera_filter",
+  "camera_filters",
+  "camera_theme",
+  "camera_themes",
+  "app_icon",
+  "app_icons",
+  "app_icon_picker",
+  "profile_badge",
+  "custom_widget_frames",
+  "widget_frames",
+  "camera_roll",
+  "longer_video",
+  "longer_videos",
+  "locket_views",
+  "remove_ads",
+  "streak_recovery",
+  "Holiday",
+  "holidays",
+  "holiday_filters",
+  "camera_filters_holiday",
+  "easter",
+  "christmas",
+  "filters",
+  "all",
+  "custom_filters",
+  "camera_effects",
+  // 🚀 MỞ KHÓA BỘ LỌC AI & XEM ẢNH MỜ / PAYWALL AI MOMENTS:
+  "ai",
+  "AI",
+  "ai_filters",
+  "ai_filter",
+  "ai_moments",
+  "ai_moment",
+  "ai_camera",
+  "ai_camera_filter",
+  "ai_styles",
+  "ai_style",
+  "ai_generation",
+  "ai_generations",
+  "locket_ai",
+  "locket_ai_generation",
+  "locket_ai_filters",
+  "unlimited_ai",
+  "unlimited_generations",
+  "unblur",
+  "unblur_photos",
+  "unblur_moments",
+  "view_gold_photos",
+  "view_ai_photos",
+  "view_exclusive_moments",
+  "exclusive_moments",
+  "exclusive_filters",
+  "photo_styles",
+  "lens",
+  "lenses",
+  "gold_moments",
+  "gold_filters",
+  "show_gold_photos"
+];
+entitlements.forEach(e => {
+  obj.subscriber.entitlements[e] = entitlementInfo;
+});
 
-# === AI FILTER (CUSTOM): Chặn ảnh upload, gửi qua AI Worker (Grab, Shopee, GTA...) ===
-locket_ai_filter = type=http-request, pattern=^https:\/\/(api|cdn)\.locketcamera\.com\/.+(moments|upload|post|moment), script-path=https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/locketfilter_andanh447.js?v=20261118_v14, requires-body=true, binary-body-mode=true, timeout=60
-
-[MITM]
-hostname = %APPEND% api.revenuecat.com, api.rc-backup.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, cdn.locketcamera.com, *.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net
+$done({ body: JSON.stringify(obj) });
