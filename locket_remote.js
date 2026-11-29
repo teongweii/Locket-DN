@@ -28,7 +28,7 @@ const popupConfig = {
     {
       "title": "Cao Dương Nghĩa ( Two ) ✨",
       "body": "Đã kích hoạt thành công Locket Gold VIP 💛",
-      "imageURL": "https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/master/assets/welcome_banner.png"
+      "imageURL": "https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/assets/banner.jpg"
     }
   ],
   "primary_button_title": "Xong",
