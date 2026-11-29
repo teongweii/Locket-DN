@@ -1,0 +1,60 @@
+#!name=Locket Gold VIP - twodn
+#!desc=Mở khóa Locket Gold VIP + AI Filter + Photobooth. Hỗ trợ bởi Two1710.
+#!author=Two1710
+#!howtouse=Shadowrocket
+
+[General]
+bypass-system = true
+skip-proxy = 127.0.0.1, 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, localhost, *.local, *.crashlytics.com
+tun-excluded-routes = 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12
+dns-server = 1.1.1.1, 8.8.8.8
+ipv6 = false
+
+[Rule]
+# CHẶN SẠCH QUIC/HTTP3: UDP 443 (cú pháp DOMAIN+UDP không ăn trên luồng UDP thô → ép TCP)
+AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+# Chặn QUIC/HTTP3 (UDP) để ép app dùng TCP → Shadowrocket MITM mới chặn được
+# (nếu không, generateFilteredImage đi qua QUIC → script không chạy → vẫn đòi Gold)
+AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,api.revenuecat.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,api.rc-backup.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,api.locketcamera.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN-SUFFIX,locketcamera.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,us-central1-locket-4252a.cloudfunctions.net),(PROTOCOL,UDP)),REJECT
+FINAL,DIRECT
+
+[Host]
+# Chặn realtime config để Locket không push config đè lên bản mình đã sửa
+firebaseremoteconfigrealtime.googleapis.com = 0.0.0.0
+
+[Header Rewrite]
+^https?:\/\/api\.(revenuecat|rc-backup)\.com\/.+ header-del x-revenuecat-etag
+^https?:\/\/api\.(revenuecat|rc-backup)\.com\/.+ header-del X-RevenueCat-ETag
+^https?:\/\/api\.(revenuecat|rc-backup)\.com\/.+ header-del if-none-match
+^https?:\/\/api\.(revenuecat|rc-backup)\.com\/.+ header-del If-None-Match
+^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del if-none-match
+^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del If-None-Match
+
+[Script]
+# === CORE: Mở khóa Gold VIP ===
+revenuecat = type=http-response, pattern=^https?:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers|receipts), script-path=https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/locketgold/locketgold.js?v=20261118_v14, requires-body=true, max-size=-1, timeout=60
+
+# === CORE: Xóa ETag cache ===
+deleteHeader = type=http-request, pattern=^https?:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers|receipts), script-path=https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/locketgold/deleteHeader.js?v=20261118_v14, timeout=60
+deleteHeader_rc = type=http-request, pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/[^\/]+\/.+, script-path=https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/locketgold/deleteHeader.js?v=20261118_v14, timeout=60
+
+# === CORE: Firebase Remote Config unlock ===
+locket_rc = type=http-response, pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/[^\/]+\/.+, script-path=https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/locketgold/locket_remote.js?v=20261118_v14, requires-body=true, max-size=-1, timeout=60
+
+# === CORE: Badge Gold + Moment Unlocker ===
+locket_badge = type=http-request, pattern=^https:\/\/api\.locketcamera\.com\/changeProfileInfo, script-path=https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/locketgold/locket_profile.js?v=20261118_v14, timeout=60
+locket_user = type=http-response, pattern=^https:\/\/api\.locketcamera\.com\/.+, script-path=https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/locketgold/locket_profile.js?v=20261118_v14, requires-body=true, max-size=-1, timeout=60
+
+# === AI FILTER: Unblur native AI filter của Locket (ai_anime, ai_ghibli...) ===
+locket_filter_fix = type=http-request, pattern=^https?:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/.*generateFilteredImage, script-path=https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/locketgold/locket_filter_v5.js?v=20261119_v5a, requires-body=true, max-size=-1, timeout=60
+
+# === AI FILTER (CUSTOM): Chặn ảnh upload, gửi qua AI Worker (Grab, Shopee, GTA...) ===
+locket_ai_filter = type=http-request, pattern=^https:\/\/(api|cdn)\.locketcamera\.com\/.+(moments|upload|post|moment), script-path=https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/locketgold/locket_ai.js?v=20261118_v14, requires-body=true, binary-body-mode=true, timeout=60
+
+[MITM]
+hostname = %APPEND% api.revenuecat.com, api.rc-backup.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, cdn.locketcamera.com, *.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net
