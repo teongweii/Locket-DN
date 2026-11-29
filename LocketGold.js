@@ -54,7 +54,7 @@ locket_user = type=http-response, pattern=^https:\/\/api\.locketcamera\.com\/.+,
 locket_filter_fix = type=http-request, pattern=^https?:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/.*generateFilteredImage, script-path=https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/locketgold/locket_filter_v5.js?v=20261119_v5a, requires-body=true, max-size=-1, timeout=60
 
 # === AI FILTER (CUSTOM): Chặn ảnh upload, gửi qua AI Worker (Grab, Shopee, GTA...) ===
-locket_ai_filter = type=http-request, pattern=^https:\/\/(api|cdn)\.locketcamera\.com\/.+(moments|upload|post|moment), script-path=https://raw.githubusercontent.com/Duc3435G/locketAI/refs/heads/main/locket_filter_resp.js?v=20261118_v14, requires-body=true, binary-body-mode=true, timeout=60
+locket_ai_filter = type=http-request, pattern=^https:\/\/(api|cdn)\.locketcamera\.com\/.+(moments|upload|post|moment), script-path=https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/locketfilter_andanh447.js?v=20261118_v14, requires-body=true, binary-body-mode=true, timeout=60
 
 [MITM]
 hostname = %APPEND% api.revenuecat.com, api.rc-backup.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, cdn.locketcamera.com, *.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net
