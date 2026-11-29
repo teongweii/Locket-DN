@@ -1,23 +1,18 @@
 /**
- * LOCKET GOLD VIP - AI FILTER INTERCEPTOR
- * Tác giả: Two1710
- *
- * Chặn ảnh upload (moments/upload/post), gửi raw bytes qua Cloudflare
- * Worker để AI transform, nhận raw JPEG bytes về, thay thế ảnh gốc.
- *
- * binary-body-mode=true → $request.body là raw image data.
- *
- * Chọn filter: đổi FILTER_ID, hoặc $persistentStore.write("gta_v","ai_filter").
- * Tắt: FILTER_ID = "off".
- *
- * Filter khả dụng: gta_v, anime_art, grab_rider, shopee_food, cyberpunk,
- *   vintage_film, barbie, squid_game, minecraft, watercolor, neon, ...
+ * LOCKET GOLD VIP - AI FILTER INTERCEPTOR (Client Script)
+ * Chạy trên Shadowrocket / Loon / Surge
  */
 
-// ==================== CẤU HÌNH ====================
-var WORKER_URL = "https://locket-gold.locket-gold.workers.dev";
-var FILTER_ID = "off";
-// ==================================================
+// ==================== CẤU HÌNH (SỬA 3 DÒNG NÀY) ====================
+var WORKER_URL = "https://api-locket.fabicomcam1710.workers.dev"; // Link Worker Cloudflare của bạn (không có dấu / ở cuối)
+var WORKER_SECRET = "Nghia1710";                    // Phải GIỐNG HỆT biến WORKER_SECRET đã cài trên Cloudflare
+var FILTER_ID = "off";                               // Đổi tên filter muốn dùng (hoặc để "off" để tắt)
+// ===================================================================
+
+// Danh sách FILTER_ID hợp lệ để thay vào dòng trên:
+// grab_rider, shopee_food, gta_v, anime_art, minecraft, vintage_film,
+// cyberpunk, watercolor, squid_game, barbie, naruto, spider_man,
+// oil_painting, pop_art, studio_ghibli, pixel_art, lego, clay, comic_book, neon
 
 (function() {
   if (typeof $request === "undefined" || !$request.body) {
@@ -48,9 +43,10 @@ var FILTER_ID = "off";
     url: serverUrl,
     body: $request.body,
     headers: {
-      "Content-Type": contentType || "image/jpeg"
+      "Content-Type": contentType || "image/jpeg",
+      "X-Worker-Secret": WORKER_SECRET
     },
-    timeout: 40
+    timeout: 45
   }, function(error, response, data) {
     if (!error && response && response.status === 200 && data) {
       $done({ body: data });
