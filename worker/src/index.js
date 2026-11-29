@@ -1,13 +1,13 @@
 /**
- * LOCKET GOLD VIP - Cloudflare Worker (Direct Google Gemini API)
+ * LOCKET GOLD VIP - Cloudflare Worker (Hybrid: Direct Gemini AI + Instant Frames/Photobooth)
  *
- * Env vars cần set trong Cloudflare Worker (Settings -> Variables and Secrets):
- *   1. GEMINI_API_KEY   - Lấy miễn phí tại https://aistudio.google.com/apikey (BẮT BUỘC)
- *   2. IMG_SIGNING_KEY  - Nhập chuỗi ký tự ngẫu nhiên bất kỳ dài ~32 ký tự (BẮT BUỘC)
- *   3. WORKER_SECRET    - Mật khẩu tự đặt cho các route phụ /edit, /filter (NÊN CÓ)
+ * Env vars đã cài trên Cloudflare (giữ nguyên):
+ *  - GEMINI_API_KEY   : Key Google AI Studio (Bắt buộc cho AI Filter)
+ *  - IMG_SIGNING_KEY  : Chuỗi ký tự bí mật ký link ảnh /img/... (Bắt buộc)
+ *  - WORKER_SECRET    : Mật khẩu cho route /filter và /edit (Tùy chọn)
  *
- * KV Binding cần set (Settings -> Bindings):
- *   - Variable name: CAPTURE (trỏ tới KV Namespace bạn đã tạo)
+ * KV Binding:
+ *  - CAPTURE          : KV Namespace lưu ảnh AI tạm thời
  */
 
 const FILTER_PROMPTS = {
@@ -33,10 +33,51 @@ const FILTER_PROMPTS = {
   neon: "Transform this photo with intense neon glow effects, as if everything is outlined in bright neon tubes against a dark background."
 };
 
+// Mở rộng prompt tiếng Anh chi tiết cho các filter từ khóa ngắn trong file JSON
+const EXTRA_SHORT_PROMPTS = {
+  locket: "Add a magical glowing purple aura and sparkling stardust around the person while keeping their face, pose, and background identical.",
+  looks_maxxing: "Enhance the person's facial features with crisp studio lighting, sharp jawline definition, clear skin, and confident model-like expression while keeping them recognizable.",
+  influencer: "Apply a trendy aesthetic influencer photo look with soft ring-light glow, warm skin tones, and clean modern camera depth of field.",
+  toothless: "Transform the person's smile into a cute, funny toothless grin while keeping their face, pose, and background completely unchanged.",
+  okay_wig: "Put a bright vibrant orange bob wig on the person's head while keeping their face, expression, pose, and background identical.",
+  bye_brows: "Remove the person's eyebrows smoothly so they have no eyebrows, keeping the rest of their face, pose, and background natural and unchanged.",
+  braces: "Give the person realistic metallic dental braces on their teeth when smiling, keeping their face, pose, and background identical.",
+  tatted: "Add realistic aesthetic tattoos on the person's visible arms, neck, and hands while keeping their face, pose, and background unchanged.",
+  beard: "Give the person a full, well-groomed realistic beard and mustache while keeping their face, pose, and background unchanged.",
+  buns: "Style the person's hair into two cute space buns on top of their head while keeping their face, pose, and background identical.",
+  mohawk: "Transform the person's hairstyle into a bold punk mohawk while keeping their face, expression, and background unchanged.",
+  bob_cut: "Give the person a sleek, chin-length classic bob haircut while keeping their face, pose, and background unchanged.",
+  bowling_ball: "Make the top of the person's head completely bald and shiny like a smooth bowling ball while keeping their face and background identical.",
+  blonde_bleached: "Dye the person's hair bright platinum blonde while keeping their hairstyle, face, pose, and background identical.",
+  princess: "Dress the person in an ornate royal fairy-tale princess gown with a sparkling tiara while keeping their face and pose recognizable.",
+  cash_money: "Surround the person with floating dollar bills raining down in the air while keeping their pose, face, and background unchanged.",
+  slimed: "Cover the person in bright neon green Nickelodeon-style gooey slime dripping from their head and shoulders while keeping their pose recognizable.",
+  happy_birthday: "Add a festive colorful birthday party hat on the person's head with confetti floating in the air while keeping their face and background identical.",
+  flower_crown: "Place a delicate crown of fresh pastel flowers and leaves on the person's head while keeping their face, pose, and background unchanged.",
+  cutesy: "Apply a soft dreamy kawaii pastel aesthetic with rosy cheeks, subtle sparkles, and gentle warm lighting while keeping the face recognizable.",
+  sticker_face: "Place cute colorful cartoon stickers (stars, hearts, smiley faces) playfully on the person's cheeks and nose while keeping their face and background identical.",
+  love_bug: "Surround the person with floating red and pink glowing hearts and romantic soft pink lighting while keeping their face and pose unchanged.",
+  cowboy_cowgirl: "Put a classic brown leather cowboy hat and western bandana on the person while keeping their face, pose, and background identical.",
+  giraffe: "Dress the person in a cozy cute giraffe-patterned onesie hood with little giraffe ears and horns while keeping their face recognizable.",
+  wedding: "Dress the person in elegant formal white wedding attire (bridal gown or tuxedo) with soft romantic lighting while keeping their face recognizable.",
+  clown: "Apply colorful circus clown face makeup with a red clown nose and curly rainbow wig while keeping the person's facial features recognizable.",
+  sweet_hearts: "Add cute floating candy hearts and soft pastel pink glow around the person while keeping their face, pose, and background identical.",
+  bearded: "Give the person a thick festive white Santa-style beard while keeping their face, pose, and background unchanged.",
+  frosty: "Apply a wintry frost effect with icy blue tones, snowflakes in the air, and subtle frost on hair and clothes while keeping the face recognizable.",
+  elf_cutout: "Dress the person as a festive Christmas elf with a green and red elf hat and pointed elf ears while keeping their face recognizable.",
+  santa_cutout: "Dress the person in a classic red and white Santa Claus hat and coat while keeping their face, pose, and background recognizable.",
+  easter_bunney_cutout: "Put cute fluffy white bunny ears on the person's head with pastel spring lighting while keeping their face and background identical.",
+  leprechaun: "Dress the person in a green Irish leprechaun hat and outfit with shamrocks while keeping their face recognizable.",
+  easter_chick_cutout: "Add cute yellow baby chicks perched near the person with bright spring pastel lighting while keeping their face and background identical.",
+  lucky_face: "Surround the person with glowing four-leaf clovers and golden lucky sparkles while keeping their face, pose, and background identical."
+};
+
 const GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models/";
 const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash-image";
+const MODEL_ROTATION = ["gemini-2.5-flash-image", "gemini-2.0-flash-exp-image-generation", "gemini-2.0-flash-exp"];
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
-const PAID_ROUTES = { "/edit": 1, "/filter": 1, "/photobooth": 1, "/models": 1 };
+const PAID_ROUTES = { "/edit": 1, "/filter": 1, "/models": 1 };
+const AI_FILTERS_URL = "https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/ai_filters.json";
 
 function timingSafeEqual(a, b) {
   if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
@@ -53,7 +94,7 @@ export default {
     const corsHeaders = {
       "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN || "*",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Filter-Id, X-Shot-Number, X-Session-Id"
+      "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Filter-Id, X-Worker-Secret"
     };
 
     if (request.method === "OPTIONS") {
@@ -61,8 +102,7 @@ export default {
     }
 
     if (PAID_ROUTES[path]) {
-      var allowQuerySecret = (path === "/generateFilteredImage");
-      var provided = request.headers.get("X-Worker-Secret") || (allowQuerySecret ? (url.searchParams.get("s") || "") : "");
+      var provided = request.headers.get("X-Worker-Secret") || "";
       if (!env.WORKER_SECRET || !timingSafeEqual(provided, env.WORKER_SECRET)) {
         return json({ error: "unauthorized" }, corsHeaders, 401);
       }
@@ -72,7 +112,7 @@ export default {
       if (path === "/health") {
         return json({
           status: "ok",
-          provider: "google_gemini_direct",
+          mode: "hybrid_ai_and_frames",
           has_gemini_key: !!env.GEMINI_API_KEY,
           has_signing_key: !!env.IMG_SIGNING_KEY,
           has_kv: !!env.CAPTURE,
@@ -101,10 +141,6 @@ export default {
 
       if (path === "/filter" && request.method === "POST") {
         return await handleFilter(request, env, url, corsHeaders);
-      }
-
-      if (path === "/photobooth" && request.method === "POST") {
-        return await handlePhotobooth(request, env, url, corsHeaders);
       }
 
       if (path === "/edit" && request.method === "POST") {
@@ -179,6 +215,12 @@ function isAllowedImageUrl(u) {
   return false;
 }
 
+// Nhận diện xem filter có phải là Khung viền / Photobooth overlay hay không
+function isFrameOrPhotobooth(filterId, prompt) {
+  var s = (String(filterId || "") + " " + String(prompt || "")).toLowerCase();
+  return /(^|\b|_)(pb_|frame_|photobooth|photoboot|4cut|2x2|khung_|sticker_b_nh|cmt_locket|sinh_nh_t)/.test(s);
+}
+
 async function logGenerate(env, obj) {
   if (!env.CAPTURE) return;
   try {
@@ -187,21 +229,8 @@ async function logGenerate(env, obj) {
   } catch (e) {}
 }
 
-async function handleEdit(request, env, url, corsHeaders) {
-  var resp = await doEdit(request, env, url, corsHeaders);
-  if (env.CAPTURE) {
-    try {
-      var clone = resp.clone();
-      var txt = await clone.text();
-      await env.CAPTURE.put("last_edit", JSON.stringify({ status: resp.status, body: txt.slice(0, 400), at: Date.now() }), { expirationTtl: 3600 });
-    } catch (e) {}
-  }
-  return resp;
-}
-
 var DEFAULT_PROMPT = "Enhance this photo with a subtle cinematic look. Keep faces, pose and background unchanged.";
 
-// Gọi trực tiếp Google Gemini API để chỉnh sửa ảnh
 async function generateImageB64(env, imageUrl, prompt, modelOverride) {
   var apiKey = env.GEMINI_API_KEY;
   if (!apiKey) return { ok: false, error: "not_configured" };
@@ -234,20 +263,6 @@ async function generateImageB64(env, imageUrl, prompt, modelOverride) {
   return { ok: true, b64: res.imageBase64 };
 }
 
-async function generateAndHost(env, url, imageUrl, prompt) {
-  var r = await generateImageB64(env, imageUrl, prompt);
-  if (!r.ok) return r;
-  if (!env.CAPTURE) return { ok: false, error: "storage_unavailable" };
-  var id = crypto.randomUUID().replace(/-/g, "");
-  await env.CAPTURE.put("img:" + id, r.b64, { expirationTtl: 900 });
-  var token = await signImgId(env, id);
-  if (!token) return { ok: false, error: "signing_unavailable" };
-  return { ok: true, outputUrl: url.origin + "/img/" + id + token + ".jpg" };
-}
-
-// Danh sách model Gemini hỗ trợ xuất ảnh để fallback khi quá tải
-var MODEL_ROTATION = ["gemini-2.5-flash-image", "gemini-2.0-flash-exp-image-generation", "gemini-2.0-flash-exp"];
-
 async function generateToId(env, id, imageUrl, prompt) {
   var primary = env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
   var models = [primary];
@@ -276,8 +291,6 @@ async function generateToId(env, id, imageUrl, prompt) {
   } catch (e2) {}
 }
 
-var AI_FILTERS_URL = "https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/ai_filters.json";
-
 async function handleGetFilters(env, corsHeaders) {
   var filters = [];
   try {
@@ -293,7 +306,7 @@ async function handleGetFilters(env, corsHeaders) {
   });
 }
 
-function nativeFilterResponse(outputUrl, inputImageUrl, prompt, filterType, corsHeaders, wantsStream) {
+function nativeFilterResponse(outputUrl, corsHeaders, wantsStream) {
   if (wantsStream) {
     var sse = "data: " + JSON.stringify({ result: { outputUrl: outputUrl } }) + "\n\n";
     return new Response(sse, {
@@ -314,34 +327,32 @@ function wantsStreamFrom(request) {
   return /text\/event-stream/i.test(request.headers.get("Accept") || "");
 }
 
-async function doEdit(request, env, url, corsHeaders) {
+async function handleEdit(request, env, url, corsHeaders) {
   var body;
   try { body = await request.json(); } catch (e) { return json({ error: "invalid_json" }, corsHeaders, 400); }
   var imageUrl = pickField(body, IMG_HOST_FIELDS);
   var prompt = pickField(body, PROMPT_FIELDS);
   if (!imageUrl) return json({ error: "image_missing" }, corsHeaders, 400);
-  var r = await generateAndHost(env, url, imageUrl, prompt);
+  var r = await generateImageB64(env, imageUrl, prompt);
   if (!r.ok) return json({ error: r.error }, corsHeaders, 502);
-  return nativeFilterResponse(r.outputUrl, imageUrl, prompt, "normal", corsHeaders, wantsStreamFrom(request));
+  if (!env.CAPTURE) return json({ error: "storage_unavailable" }, corsHeaders, 500);
+  var id = crypto.randomUUID().replace(/-/g, "");
+  await env.CAPTURE.put("img:" + id, r.b64, { expirationTtl: 900 });
+  var token = await signImgId(env, id);
+  if (!token) return json({ error: "signing_unavailable" }, corsHeaders, 500);
+  return nativeFilterResponse(url.origin + "/img/" + id + token + ".jpg", corsHeaders, wantsStreamFrom(request));
 }
 
 async function handleGenerateFilteredImage(request, env, url, corsHeaders, ctx) {
-  var auth = request.headers.get("Authorization") || request.headers.get("authorization") || "";
-  if (!/^Bearer\s+[A-Za-z0-9._-]{20,}/.test(auth)) {
-    return json({ error: "unauthorized" }, corsHeaders, 401);
-  }
-  var raw = "";
-  try { raw = await request.text(); } catch (e) {}
   var body = null;
-  try { body = JSON.parse(raw); } catch (e) {}
+  try { body = JSON.parse(await request.text()); } catch (e) {}
   if (!body || typeof body !== "object") {
     return json({ error: "unparsed_format" }, corsHeaders, 502);
   }
   var imageUrl = pickField(body, IMG_HOST_FIELDS);
   var filterId = pickField(body, FILTER_ID_FIELDS);
   var prompt = pickField(body, PROMPT_FIELDS);
-  var filterType = pickField(body, ["filterType", "filter_type"]) || "normal";
-  return runFilter(env, url, corsHeaders, ctx, imageUrl, filterId, prompt, filterType, wantsStreamFrom(request), auth);
+  return runFilter(env, url, corsHeaders, ctx, imageUrl, filterId, prompt, wantsStreamFrom(request));
 }
 
 async function handleGenerateFilteredImageGet(request, env, url, corsHeaders, ctx) {
@@ -349,124 +360,35 @@ async function handleGenerateFilteredImageGet(request, env, url, corsHeaders, ct
   var imageUrl = q.get("image_url") || q.get("imageUrl") || "";
   var filterId = q.get("filter_id") || q.get("filterId") || "";
   var prompt = q.get("prompt") || "";
-  var filterType = q.get("filter_type") || q.get("filterType") || "normal";
-  var auth = request.headers.get("Authorization") || request.headers.get("authorization") || "";
-  return runFilter(env, url, corsHeaders, ctx, imageUrl, filterId, prompt, filterType, wantsStreamFrom(request), auth);
+  return runFilter(env, url, corsHeaders, ctx, imageUrl, filterId, prompt, wantsStreamFrom(request));
 }
 
-async function runFilter(env, url, corsHeaders, ctx, imageUrl, filterId, prompt, filterType, wantsStream, auth) {
-  if (filterId && photoboothConfig(filterId)) {
-    return handlePhotoboothFilter(env, url, corsHeaders, ctx, imageUrl, filterId, filterType, wantsStream, auth);
-  }
-  if (!prompt && filterId && FILTER_PROMPTS[filterId]) prompt = FILTER_PROMPTS[filterId];
-  filterType = filterType || "normal";
+async function runFilter(env, url, corsHeaders, ctx, imageUrl, filterId, prompt, wantsStream) {
   if (!imageUrl) return json({ error: "image_missing" }, corsHeaders, 502);
+
+  // 1. Nhánh Khung viền & Photobooth: trả ngay ảnh gốc để app tự áp khung viền PNG (không báo lỗi)
+  if (isFrameOrPhotobooth(filterId, prompt)) {
+    return nativeFilterResponse(imageUrl, corsHeaders, wantsStream);
+  }
+
+  // 2. Nhánh AI Filter: ánh xạ từ khóa ngắn thành prompt đầy đủ nếu cần
+  if (prompt && EXTRA_SHORT_PROMPTS[prompt]) {
+    prompt = EXTRA_SHORT_PROMPTS[prompt];
+  } else if (!prompt && filterId) {
+    prompt = FILTER_PROMPTS[filterId] || EXTRA_SHORT_PROMPTS[filterId] || "";
+  }
+
   if (!env.CAPTURE) return json({ error: "storage_unavailable" }, corsHeaders, 502);
 
   var id = crypto.randomUUID().replace(/-/g, "");
   var token = await signImgId(env, id);
   if (!token) return json({ error: "signing_unavailable" }, corsHeaders, 500);
   var outUrl = url.origin + "/img/" + id + token + ".jpg";
+
   if (ctx && ctx.waitUntil) ctx.waitUntil(generateToId(env, id, imageUrl, prompt));
   else await generateToId(env, id, imageUrl, prompt);
-  return nativeFilterResponse(outUrl, imageUrl, prompt, filterType, corsHeaders, wantsStream);
-}
 
-// ===== PHOTOBOOTH =====
-var PHOTOBOOTH = {
-  "pb_grid_4cut":     { layout: "grid2x2", bg: "#ffffff", gap: 28, frame: null },
-  "pb_grid_pastel":   { layout: "grid2x2", bg: "#ffe4ef", gap: 32, frame: null },
-  "pb_grid_black":    { layout: "grid2x2", bg: "#111111", gap: 24, frame: null },
-  "pb_frame_classic": { layout: "frame1x1", bg: "#ffffff", inset: 48, frame: null },
-  "pb_frame_film":    { layout: "frame1x1", bg: "#111111", inset: 56, frame: null }
-};
-var PB_SESSION_TTL_MS = 120000;
-
-function photoboothConfig(filterId) {
-  if (!filterId) return null;
-  if (PHOTOBOOTH[filterId]) return PHOTOBOOTH[filterId];
-  var id = String(filterId).toLowerCase();
-  if (/(pb_single|_single_|_single$|single_)/.test(id)) return { layout: "frame1x1", bg: "#ffffff", inset: 48, frame: null };
-  if (/(4cut|2x2|photobooth)/.test(id)) return { layout: "grid2x2", bg: "#ffffff", gap: 28, frame: null };
-  return null;
-}
-
-async function sessionKeyFromAuth(auth) {
-  var m = /Bearer\s+([A-Za-z0-9._-]+)/.exec(auth || "");
-  if (!m) return null;
-  var tok = m[1];
-  try {
-    var h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(tok));
-    var b = new Uint8Array(h), hex = "";
-    for (var i = 0; i < b.length; i++) hex += b[i].toString(16).padStart(2, "0");
-    return hex.slice(0, 32);
-  } catch (e) { return "anon"; }
-}
-
-async function handlePhotoboothFilter(env, url, corsHeaders, ctx, imageUrl, filterId, filterType, wantsStream, auth) {
-  var cfg = photoboothConfig(filterId);
-  if (!cfg) return json({ error: "not_photobooth" }, corsHeaders, 500);
-  if (!imageUrl || !isAllowedImageUrl(imageUrl)) return json({ error: "image_missing" }, corsHeaders, 502);
-  if (!env.CAPTURE) return json({ error: "storage_unavailable" }, corsHeaders, 502);
-
-  var cells = [imageUrl];
-  if (cfg.layout === "grid2x2") {
-    var skh = await sessionKeyFromAuth(auth);
-    if (skh) {
-      var safeFilter = String(filterId).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 48);
-      var skey = "pbsess:" + skh + ":" + safeFilter;
-      var prev = await env.CAPTURE.get(skey);
-      var acc = [];
-      if (prev) {
-        try {
-          var o = JSON.parse(prev);
-          if (o && Array.isArray(o.cells) && (Date.now() - o.ts) < PB_SESSION_TTL_MS && o.cells.length < 4) acc = o.cells;
-        } catch (e) {}
-      }
-      acc.push(imageUrl);
-      cells = acc.slice(0, 4);
-      if (cells.length >= 4) { try { await env.CAPTURE.delete(skey); } catch (e) {} }
-      else { try { await env.CAPTURE.put(skey, JSON.stringify({ cells: cells, ts: Date.now() }), { expirationTtl: 300 }); } catch (e) {} }
-    }
-  }
-
-  var spec = {
-    layout: cfg.layout, cells: cells, bg: cfg.bg,
-    gap: cfg.gap, inset: cfg.inset, frame: cfg.frame || undefined
-  };
-  var id = crypto.randomUUID().replace(/-/g, "");
-  var token = await signImgId(env, id);
-  if (!token) return json({ error: "signing_unavailable" }, corsHeaders, 500);
-  var outUrl = url.origin + "/img/" + id + token + ".jpg";
-  if (ctx && ctx.waitUntil) ctx.waitUntil(composeToId(env, id, spec));
-  else await composeToId(env, id, spec);
-  return nativeFilterResponse(outUrl, imageUrl, filterId, filterType, corsHeaders, wantsStream);
-}
-
-async function composeToId(env, id, spec) {
-  if (!env.COMPOSE_URL) {
-    try { await env.CAPTURE.put("img:" + id, "ERR:no_compose_url", { expirationTtl: 300 }); } catch (e) {}
-    return;
-  }
-  var ac = new AbortController();
-  var to = setTimeout(function () { ac.abort(); }, 25000);
-  try {
-    var r = await fetch(env.COMPOSE_URL, {
-      method: "POST", signal: ac.signal,
-      headers: { "Content-Type": "application/json", "X-Compose-Secret": env.COMPOSE_SECRET || "" },
-      body: JSON.stringify(spec)
-    });
-    clearTimeout(to);
-    if (!r.ok) {
-      try { await env.CAPTURE.put("img:" + id, "ERR:compose_" + r.status, { expirationTtl: 300 }); } catch (e) {}
-      return;
-    }
-    var buf = await r.arrayBuffer();
-    await env.CAPTURE.put("img:" + id, arrayBufferToBase64(buf), { expirationTtl: 900 });
-  } catch (e) {
-    clearTimeout(to);
-    try { await env.CAPTURE.put("img:" + id, "ERR:compose_exc", { expirationTtl: 300 }); } catch (e2) {}
-  }
+  return nativeFilterResponse(outUrl, corsHeaders, wantsStream);
 }
 
 var IMG_POLL_MAX_MS = 60000;
@@ -545,7 +467,7 @@ async function handleFilter(request, env, url, corsHeaders) {
   if (!apiKey) return json({ error: "API key not configured" }, corsHeaders, 500);
 
   var filterId = url.searchParams.get("filter_id") || url.searchParams.get("filter") || "vintage_film";
-  var prompt = FILTER_PROMPTS[filterId] || FILTER_PROMPTS.vintage_film;
+  var prompt = FILTER_PROMPTS[filterId] || EXTRA_SHORT_PROMPTS[filterId] || FILTER_PROMPTS.vintage_film;
 
   var contentType = request.headers.get("content-type") || "";
   var imageBase64 = "";
@@ -570,73 +492,6 @@ async function handleFilter(request, env, url, corsHeaders) {
   var outBytes = base64ToArrayBuffer(result.imageBase64);
   var outHeaders = Object.assign({}, corsHeaders, { "Content-Type": "image/jpeg" });
   return new Response(outBytes, { status: 200, headers: outHeaders });
-}
-
-async function handlePhotobooth(request, env, url, corsHeaders) {
-  var apiKey = env.GEMINI_API_KEY;
-  if (!apiKey) return json({ error: "API key not configured" }, corsHeaders, 500);
-
-  var filterId = url.searchParams.get("filter_id") || "pb_classic";
-  var shot = parseInt(url.searchParams.get("shot") || "1");
-
-  if (shot < 1 || shot > 4 || isNaN(shot)) return json({ error: "invalid shot number" }, corsHeaders, 400);
-
-  var sessionId = request.headers.get("x-session-id") || "";
-  if (!sessionId || sessionId.length < 8 || sessionId.length > 64 || !/^[a-zA-Z0-9_-]+$/.test(sessionId)) {
-    sessionId = crypto.randomUUID();
-  }
-
-  var contentType = request.headers.get("content-type") || "";
-  var imageBase64 = "";
-
-  if (contentType.includes("application/json")) {
-    var body = await request.json();
-    imageBase64 = body.image || body.photo || "";
-  } else {
-    var imgBuf = await request.arrayBuffer();
-    if (imgBuf.byteLength > MAX_IMAGE_BYTES) return json({ error: "image too large" }, corsHeaders, 400);
-    imageBase64 = arrayBufferToBase64(imgBuf);
-  }
-
-  if (!imageBase64) return json({ error: "no image provided" }, corsHeaders, 400);
-  if (!env.KV_STORE) return json({ error: "storage not configured" }, corsHeaders, 500);
-
-  var kvKey = "pb:" + sessionId + ":" + shot;
-  await env.KV_STORE.put(kvKey, imageBase64, { expirationTtl: 300 });
-
-  if (shot < 4) {
-    return json({ status: "processing", shot: shot, sessionId: sessionId, message: "Photo " + shot + "/4 received", complete: false }, corsHeaders);
-  }
-
-  var images = [];
-  for (var i = 1; i <= 4; i++) {
-    var k = "pb:" + sessionId + ":" + i;
-    var img = await env.KV_STORE.get(k);
-    if (img) images.push(img);
-  }
-
-  if (images.length < 4) return json({ error: "missing photos", complete: false }, corsHeaders, 400);
-
-  var frameStyle = filterId.replace(/^pb_/, "") || "classic";
-  var composePrompt = "Create a 2x2 photobooth strip. Arrange these 4 photos in a grid layout with a " + frameStyle + " decorative frame. Make it look like a real Korean-style 4-cut photobooth strip.";
-
-  var result = await callGeminiCompose(apiKey, images, composePrompt, env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL);
-
-  for (var j = 1; j <= 4; j++) {
-    await env.KV_STORE.delete("pb:" + sessionId + ":" + j);
-  }
-
-  if (result.error) return json({ error: "photobooth processing failed", complete: true }, corsHeaders, 500);
-
-  if (env.R2_BUCKET) {
-    var rKey = "photobooth/" + Date.now() + "_" + frameStyle + ".jpg";
-    var imgBytes = base64ToArrayBuffer(result.imageBase64);
-    await env.R2_BUCKET.put(rKey, imgBytes, { httpMetadata: { contentType: "image/jpeg" } });
-    var publicUrl = (env.R2_PUBLIC_URL || url.origin) + "/" + rKey;
-    return json({ outputUrl: publicUrl, status: "success", complete: true }, corsHeaders);
-  }
-
-  return json({ outputUrl: "data:image/jpeg;base64," + result.imageBase64, status: "success", complete: true }, corsHeaders);
 }
 
 async function callGeminiImageEdit(apiKey, imageBase64, imageMime, prompt, modelName) {
@@ -679,48 +534,6 @@ async function callGeminiImageEdit(apiKey, imageBase64, imageMime, prompt, model
   }
 
   return { error: "no image generated" };
-}
-
-async function callGeminiCompose(apiKey, imageBase64Array, prompt, modelName) {
-  var endpoint = GEMINI_API_BASE + (modelName || DEFAULT_GEMINI_MODEL) + ":generateContent";
-  var parts = [{ text: prompt }];
-  for (var i = 0; i < imageBase64Array.length; i++) {
-    parts.push({
-      inlineData: { mimeType: "image/jpeg", data: imageBase64Array[i] }
-    });
-  }
-
-  var resp = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-goog-api-key": apiKey
-    },
-    body: JSON.stringify({
-      contents: [{ parts: parts }],
-      generationConfig: {
-        responseModalities: ["IMAGE", "TEXT"],
-        temperature: 0.7
-      }
-    })
-  });
-
-  if (!resp.ok) {
-    return { error: "upstream error " + resp.status };
-  }
-
-  var data = await resp.json();
-
-  if (data.candidates && data.candidates[0] && data.candidates[0].content) {
-    var cparts = data.candidates[0].content.parts || [];
-    for (var j = 0; j < cparts.length; j++) {
-      if (cparts[j].inlineData && cparts[j].inlineData.data) {
-        return { imageBase64: cparts[j].inlineData.data };
-      }
-    }
-  }
-
-  return { error: "no image composed" };
 }
 
 function json(data, corsHeaders, status) {
