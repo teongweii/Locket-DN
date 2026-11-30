@@ -52,6 +52,8 @@ const widgetFrameConfig = {
   "category": "",
   "bg": "#202020",
   "slots": 1,
+  "photoCount": 1,
+  "mode": "single",
   "placement": "below",
   "use_local_time_zone": true,
   "start_at": "2020-01-01T00:00:00",
@@ -280,7 +282,8 @@ const overlayItems = [
           "type": "static_content"
         }
       },
-      {"overlay_id": "caption:nang_am_xa_dan",
+      {
+        "overlay_id": "caption:nang_am_xa_dan",
         "source": "remote",
         "caption": {
           "background": {
@@ -1452,7 +1455,7 @@ const overlayItems = [
 ];
 
 // =============================================================================
-// ⚡ PHẦN 4: TOÀN BỘ CẤU HÌNH HỆ THỐNG MỞ KHÓA TÍNH NĂNG GOLD
+// ⚡ PHẦN 4: TOÀN BỘ CẤU HÌNH HỆ THỐNG MỞ KHÓA TÍNH NĂNG GOLD & PHOTOBOOTH
 // =============================================================================
 const remoteEntries = {
   "feature_gates": JSON.stringify({
@@ -1476,6 +1479,10 @@ const remoteEntries = {
     "widget_frames": "enabled",
     "widget_frame": "enabled",
     "frames": "enabled",
+    "photobooth": "enabled",
+    "photo_booth": "enabled",
+    "photobooth_mode": "enabled",
+    "multi_capture": "enabled",
     "ai_filter": "enabled",
     "ai_filters": "enabled",
     "ai_camera_filter": "enabled",
@@ -1520,7 +1527,10 @@ const remoteEntries = {
     "camera_filters": true,
     "filters": true,
     "holiday_filter": true,
-    "holiday_filters": true
+    "holiday_filters": true,
+    "photobooth": true,
+    "photo_booth": true,
+    "multi_capture": true
   }),
   "paywall_presentation_config": "{\"uid\":\"paywall_disabled\",\"onboarding\":false,\"after_sent_moment\":false,\"on_foreground\":false,\"interval\":0,\"profile_banner\":false}",
   "profile_badge_visible": "true",
@@ -1541,6 +1551,21 @@ const remoteEntries = {
   "widget_frames_enabled": "true",
   "widget_frame_enabled": "true",
   "widget_frames": "true",
+  "photobooth_enabled": "true",
+  "photo_booth_enabled": "true",
+  "photobooth_mode_enabled": "true",
+  "photobooth_free": "true",
+  "photobooth_requires_gold": "false",
+  "photobooth_gold_only": "false",
+  "multi_photo_enabled": "true",
+  "multi_capture_enabled": "true",
+  "photobooth_config": JSON.stringify({
+    "enabled": true,
+    "free": true,
+    "requires_gold": false,
+    "photo_counts": [2, 3, 4],
+    "default_count": 4
+  }),
   "app_icon_picker_enabled": "true",
   "app_icons_enabled": "true",
   "allows_custom_filters": "true",
@@ -1785,18 +1810,46 @@ const remoteEntries = {
 };
 
 // =============================================================================
-// 🖼️ PHẦN 5: NẠP TOÀN BỘ KHUNG TỪ frames.json (THAY THẾ BỘ KHUNG CŨ)
+// 🖼️ PHẦN 5: NẠP TOÀN BỘ KHUNG TỪ frames.json & PHÂN LOẠI ĐÚNG TỪNG LOẠI
 // =============================================================================
+function detectFrameMeta(id, item) {
+  const lowerId = String(id || "").toLowerCase();
+  const catText = String(item?.category || "").toLowerCase();
+
+  let slots = 1;
+  let mode = "single";
+
+  if (lowerId.startsWith("pb_khung4_") || catText.includes("4 ảnh") || catText.includes("4 ô")) {
+    slots = 4;
+    mode = "photobooth_4";
+  } else if (lowerId.startsWith("pb_khung3_") || catText.includes("3 ảnh") || catText.includes("3 ô")) {
+    slots = 3;
+    mode = "photobooth_3";
+  } else if (lowerId.startsWith("pb_khung2_") || catText.includes("2 ảnh") || catText.includes("2 ô")) {
+    slots = 2;
+    mode = "photobooth_2";
+  } else if (lowerId.startsWith("trend_") || catText.includes("trend")) {
+    slots = 1;
+    mode = "trend";
+  }
+
+  return {
+    slots,
+    photoCount: slots,
+    slotCount: slots,
+    mode,
+    layoutType: slots > 1 ? `photobooth_${slots}` : (mode === "trend" ? "trend" : "single"),
+    isPhotoBooth: slots > 1
+  };
+}
+
 function normalizeFramesMap(rawData) {
   const result = {};
   if (!rawData || typeof rawData !== "object") return result;
 
   for (const [id, item] of Object.entries(rawData)) {
     if (!item || typeof item !== "object" || !item.url) continue;
-    let slots = 1;
-    if (id.startsWith("pb_khung4_")) slots = 4;
-    else if (id.startsWith("pb_khung3_")) slots = 3;
-    else if (id.startsWith("pb_khung2_")) slots = 2;
+    const meta = detectFrameMeta(id, item);
 
     result[id] = {
       id,
@@ -1804,7 +1857,12 @@ function normalizeFramesMap(rawData) {
       category: item.category || "Frames",
       url: item.url,
       bg: item.bg || "#202020",
-      slots
+      slots: meta.slots,
+      photoCount: meta.photoCount,
+      slotCount: meta.slotCount,
+      mode: meta.mode,
+      layoutType: meta.layoutType,
+      isPhotoBooth: meta.isPhotoBooth
     };
   }
   return result;
@@ -1878,6 +1936,13 @@ function buildFilterConfigFromFrames(framesMap, requestedId) {
       category: frame.category,
       prompt: frame.id,
       slots: frame.slots,
+      slotCount: frame.slotCount,
+      photoCount: frame.photoCount,
+      photo_count: frame.photoCount,
+      mode: frame.mode,
+      layoutType: frame.layoutType,
+      isPhotoBooth: frame.isPhotoBooth,
+      is_photobooth: frame.isPhotoBooth,
       bg: frame.bg,
       tintColor: frame.bg,
       colors: [frame.bg, "#FFFFFF"],
@@ -1897,7 +1962,7 @@ function buildFilterConfigFromFrames(framesMap, requestedId) {
         url: frame.url,
         iconUrl: frame.url,
         remoteImage: frame.url,
-        sfSymbol: frame.slots > 1 ? "square.grid.2x2.fill" : "photo.fill",
+        sfSymbol: frame.isPhotoBooth ? "square.grid.2x2.fill" : "photo.fill",
         emoji: ""
       },
       outputUrl: null,
@@ -1941,7 +2006,9 @@ function buildFilterConfigFromFrames(framesMap, requestedId) {
     category: activeItem ? activeItem.category : "",
     url: activeItem ? activeItem.url : "",
     bg: activeItem ? activeItem.bg : "#202020",
-    slots: activeItem ? activeItem.slots : 1
+    slots: activeItem ? activeItem.slots : 1,
+    photoCount: activeItem ? activeItem.photoCount : 1,
+    mode: activeItem ? activeItem.mode : "single"
   };
 
   const cfc = {
@@ -1993,7 +2060,9 @@ function finalizeResponse(framesMap) {
     "holiday_filters_enabled", "ai_filters_enabled", "ai_filters_free", "holiday_filters_free",
     "free_filters_enabled", "filter_selection_enabled", "camera_filter_sheet_selection_enabled", "sheet_filters_selectable",
     "dismiss_filter_sheet_on_select", "allows_custom_filters", "all_filters_free", "unlocked_filters", "is_us_user",
-    "is_gold", "has_gold", "is_gold_user", "user_is_gold", "gold_user", "gold_active"
+    "is_gold", "has_gold", "is_gold_user", "user_is_gold", "gold_user", "gold_active",
+    "photobooth_enabled", "photo_booth_enabled", "photobooth_mode_enabled", "photobooth_free",
+    "multi_photo_enabled", "multi_capture_enabled"
   ].forEach(function (k) { remoteEntries[k] = "true"; });
 
   [
@@ -2002,7 +2071,8 @@ function finalizeResponse(framesMap) {
     "require_gold_for_filters", "require_gold_for_filter", "requires_gold_for_filters", "requires_gold_for_filter",
     "requires_gold_for_camera_filters", "camera_filter_requires_gold", "camera_filters_require_gold", "ai_filter_requires_gold",
     "ai_filters_require_gold", "filter_requires_gold", "filters_require_gold", "filtered_image_requires_gold",
-    "filtered_images_require_gold", "filtered_image_gold_only", "filtered_images_gold_only"
+    "filtered_images_require_gold", "filtered_image_gold_only", "filtered_images_gold_only",
+    "photobooth_requires_gold", "photobooth_gold_only"
   ].forEach(function (k) { remoteEntries[k] = "false"; });
 
   remoteEntries["country_code"] = "US";
