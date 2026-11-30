@@ -11,6 +11,14 @@ const FRAMES_SOURCE_URL = "https://raw.githubusercontent.com/teongweii/Locket-DN
 const FRAME_CACHE_KEY = "TEONGWEII_FRAMES_CACHE_V1";
 const SELECTED_FRAME_KEY = "TEONGWEII_SELECTED_FRAME_ID";
 
+// Dự phòng & xử lý link khung chết (giữ nguyên toàn bộ khung, không lọc bỏ)
+const DEAD_FRAME_HOSTS = ["locket.dinhduyvinh.tech", "dinhduyvinh.tech"];
+const FALLBACK_FRAME_URL = "https://i.ibb.co/TDzZcsNT/totoro.png";
+const CUSTOM_FRAME_MAP = {
+  // Ví dụ ép riêng theo id khung nếu cần:
+  // "pb_khung4_dem_day_sao": "https://i.ibb.co/xxxxxxxx/dem_day_sao.png",
+};
+
 let obj = {};
 try {
   obj = JSON.parse($response.body || "{}");
@@ -47,13 +55,11 @@ const popupConfig = {
 // =============================================================================
 const widgetFrameConfig = {
   "uid": "custom_frame_teongweii",
-  "url": "",
-  "name": "",
-  "category": "",
+  "url": FALLBACK_FRAME_URL,
+  "name": "Totoro Frame",
+  "category": "Frames",
   "bg": "#202020",
   "slots": 1,
-  "photoCount": 1,
-  "mode": "single",
   "placement": "below",
   "use_local_time_zone": true,
   "start_at": "2020-01-01T00:00:00",
@@ -518,7 +524,7 @@ const overlayItems = [
         }
       },
       {
-        "overlay_id": "caption:server_sập",
+        "overlay_id": "caption:server_sap",
         "source": "remote",
         "caption": {
           "background": {
@@ -1455,7 +1461,7 @@ const overlayItems = [
 ];
 
 // =============================================================================
-// ⚡ PHẦN 4: TOÀN BỘ CẤU HÌNH HỆ THỐNG MỞ KHÓA TÍNH NĂNG GOLD & PHOTOBOOTH
+// ⚡ PHẦN 4: TOÀN BỘ CẤU HÌNH HỆ THỐNG MỞ KHÓA TÍNH NĂNG GOLD
 // =============================================================================
 const remoteEntries = {
   "feature_gates": JSON.stringify({
@@ -1479,10 +1485,6 @@ const remoteEntries = {
     "widget_frames": "enabled",
     "widget_frame": "enabled",
     "frames": "enabled",
-    "photobooth": "enabled",
-    "photo_booth": "enabled",
-    "photobooth_mode": "enabled",
-    "multi_capture": "enabled",
     "ai_filter": "enabled",
     "ai_filters": "enabled",
     "ai_camera_filter": "enabled",
@@ -1527,10 +1529,7 @@ const remoteEntries = {
     "camera_filters": true,
     "filters": true,
     "holiday_filter": true,
-    "holiday_filters": true,
-    "photobooth": true,
-    "photo_booth": true,
-    "multi_capture": true
+    "holiday_filters": true
   }),
   "paywall_presentation_config": "{\"uid\":\"paywall_disabled\",\"onboarding\":false,\"after_sent_moment\":false,\"on_foreground\":false,\"interval\":0,\"profile_banner\":false}",
   "profile_badge_visible": "true",
@@ -1551,21 +1550,6 @@ const remoteEntries = {
   "widget_frames_enabled": "true",
   "widget_frame_enabled": "true",
   "widget_frames": "true",
-  "photobooth_enabled": "true",
-  "photo_booth_enabled": "true",
-  "photobooth_mode_enabled": "true",
-  "photobooth_free": "true",
-  "photobooth_requires_gold": "false",
-  "photobooth_gold_only": "false",
-  "multi_photo_enabled": "true",
-  "multi_capture_enabled": "true",
-  "photobooth_config": JSON.stringify({
-    "enabled": true,
-    "free": true,
-    "requires_gold": false,
-    "photo_counts": [2, 3, 4],
-    "default_count": 4
-  }),
   "app_icon_picker_enabled": "true",
   "app_icons_enabled": "true",
   "allows_custom_filters": "true",
@@ -1810,59 +1794,73 @@ const remoteEntries = {
 };
 
 // =============================================================================
-// 🖼️ PHẦN 5: NẠP TOÀN BỘ KHUNG TỪ frames.json & PHÂN LOẠI ĐÚNG TỪNG LOẠI
+// 🖼️ PHẦN 5: NẠP TOÀN BỘ KHUNG TỪ frames.json + DỰ PHÒNG KHÔNG MẤT KHUNG
 // =============================================================================
-function detectFrameMeta(id, item) {
-  const lowerId = String(id || "").toLowerCase();
-  const catText = String(item?.category || "").toLowerCase();
+function isDeadFrameUrl(url) {
+  if (!url || typeof url !== "string") return true;
+  const trimmed = url.trim();
+  if (!trimmed || (!trimmed.startsWith("http://") && !trimmed.startsWith("https://"))) return true;
+  return DEAD_FRAME_HOSTS.some((host) => trimmed.includes(host));
+}
 
-  let slots = 1;
-  let mode = "single";
-
-  if (lowerId.startsWith("pb_khung4_") || catText.includes("4 ảnh") || catText.includes("4 ô")) {
-    slots = 4;
-    mode = "photobooth_4";
-  } else if (lowerId.startsWith("pb_khung3_") || catText.includes("3 ảnh") || catText.includes("3 ô")) {
-    slots = 3;
-    mode = "photobooth_3";
-  } else if (lowerId.startsWith("pb_khung2_") || catText.includes("2 ảnh") || catText.includes("2 ô")) {
-    slots = 2;
-    mode = "photobooth_2";
-  } else if (lowerId.startsWith("trend_") || catText.includes("trend")) {
-    slots = 1;
-    mode = "trend";
+function resolveFrameUrl(rawUrl, id) {
+  if (id && CUSTOM_FRAME_MAP[id]) {
+    return CUSTOM_FRAME_MAP[id];
   }
+  if (!isDeadFrameUrl(rawUrl)) {
+    return rawUrl.trim();
+  }
+  return FALLBACK_FRAME_URL;
+}
 
-  return {
-    slots,
-    photoCount: slots,
-    slotCount: slots,
-    mode,
-    layoutType: slots > 1 ? `photobooth_${slots}` : (mode === "trend" ? "trend" : "single"),
-    isPhotoBooth: slots > 1
-  };
+function detectSlotsById(id, rawSlots) {
+  const numeric = Number(rawSlots);
+  if (!Number.isNaN(numeric) && numeric >= 1 && numeric <= 4) {
+    return numeric;
+  }
+  if (id.startsWith("pb_khung4_")) return 4;
+  if (id.startsWith("pb_khung3_")) return 3;
+  if (id.startsWith("pb_khung2_")) return 2;
+  return 1;
 }
 
 function normalizeFramesMap(rawData) {
   const result = {};
   if (!rawData || typeof rawData !== "object") return result;
 
-  for (const [id, item] of Object.entries(rawData)) {
-    if (!item || typeof item !== "object" || !item.url) continue;
-    const meta = detectFrameMeta(id, item);
+  const sourceObj = Array.isArray(rawData.frames)
+    ? rawData.frames
+    : (rawData.frames && typeof rawData.frames === "object" ? rawData.frames : rawData);
 
+  if (Array.isArray(sourceObj)) {
+    for (const item of sourceObj) {
+      if (!item || typeof item !== "object") continue;
+      const id = String(item.id || item.frameId || item.uid || "").trim();
+      if (!id) continue;
+      const url = resolveFrameUrl(item.url || item.frameUrl || item.imageUrl || "", id);
+      result[id] = {
+        id,
+        name: item.name || id,
+        category: item.category || "Frames",
+        url,
+        bg: item.bg || "#202020",
+        slots: detectSlotsById(id, item.slots)
+      };
+    }
+    return result;
+  }
+
+  for (const [rawId, item] of Object.entries(sourceObj)) {
+    const id = String(rawId || "").trim();
+    if (!id || !item || typeof item !== "object") continue;
+    const url = resolveFrameUrl(item.url || item.frameUrl || item.imageUrl || "", id);
     result[id] = {
       id,
       name: item.name || id,
       category: item.category || "Frames",
-      url: item.url,
+      url,
       bg: item.bg || "#202020",
-      slots: meta.slots,
-      photoCount: meta.photoCount,
-      slotCount: meta.slotCount,
-      mode: meta.mode,
-      layoutType: meta.layoutType,
-      isPhotoBooth: meta.isPhotoBooth
+      slots: detectSlotsById(id, item.slots)
     };
   }
   return result;
@@ -1873,7 +1871,7 @@ function loadCachedFrames() {
     const raw = typeof $persistentStore !== "undefined" ? $persistentStore.read(FRAME_CACHE_KEY) : null;
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === "object" ? parsed : null;
+    return parsed && typeof parsed === "object" ? normalizeFramesMap(parsed) : null;
   } catch (_) {
     return null;
   }
@@ -1923,6 +1921,7 @@ function buildFilterConfigFromFrames(framesMap, requestedId) {
   const filterObjects = [];
 
   for (const frame of allItems) {
+    const safeUrl = resolveFrameUrl(frame.url, frame.id);
     pickerIds.push(frame.id);
     if (!groupedByCategory[frame.category]) {
       groupedByCategory[frame.category] = [];
@@ -1936,13 +1935,6 @@ function buildFilterConfigFromFrames(framesMap, requestedId) {
       category: frame.category,
       prompt: frame.id,
       slots: frame.slots,
-      slotCount: frame.slotCount,
-      photoCount: frame.photoCount,
-      photo_count: frame.photoCount,
-      mode: frame.mode,
-      layoutType: frame.layoutType,
-      isPhotoBooth: frame.isPhotoBooth,
-      is_photobooth: frame.isPhotoBooth,
       bg: frame.bg,
       tintColor: frame.bg,
       colors: [frame.bg, "#FFFFFF"],
@@ -1951,18 +1943,18 @@ function buildFilterConfigFromFrames(framesMap, requestedId) {
       type: "normal",
       filterType: "cutout",
       overlay: true,
-      url: frame.url,
-      frameUrl: frame.url,
-      frame_url: frame.url,
-      imageUrl: frame.url,
-      iconUrl: frame.url,
-      overlayImageUrl: frame.url,
-      overlayImageURL: frame.url,
+      url: safeUrl,
+      frameUrl: safeUrl,
+      frame_url: safeUrl,
+      imageUrl: safeUrl,
+      iconUrl: safeUrl,
+      overlayImageUrl: safeUrl,
+      overlayImageURL: safeUrl,
       icon: {
-        url: frame.url,
-        iconUrl: frame.url,
-        remoteImage: frame.url,
-        sfSymbol: frame.isPhotoBooth ? "square.grid.2x2.fill" : "photo.fill",
+        url: safeUrl,
+        iconUrl: safeUrl,
+        remoteImage: safeUrl,
+        sfSymbol: frame.slots > 1 ? "square.grid.2x2.fill" : "photo.fill",
         emoji: ""
       },
       outputUrl: null,
@@ -2002,13 +1994,11 @@ function buildFilterConfigFromFrames(framesMap, requestedId) {
   const currentWidgetFrame = {
     ...widgetFrameConfig,
     frameId: activeItem ? activeItem.id : "",
-    name: activeItem ? activeItem.name : "",
-    category: activeItem ? activeItem.category : "",
-    url: activeItem ? activeItem.url : "",
+    name: activeItem ? activeItem.name : widgetFrameConfig.name,
+    category: activeItem ? activeItem.category : widgetFrameConfig.category,
+    url: activeItem ? resolveFrameUrl(activeItem.url, activeItem.id) : FALLBACK_FRAME_URL,
     bg: activeItem ? activeItem.bg : "#202020",
-    slots: activeItem ? activeItem.slots : 1,
-    photoCount: activeItem ? activeItem.photoCount : 1,
-    mode: activeItem ? activeItem.mode : "single"
+    slots: activeItem ? activeItem.slots : 1
   };
 
   const cfc = {
@@ -2038,9 +2028,14 @@ function buildFilterConfigFromFrames(framesMap, requestedId) {
   return { cfc, currentWidgetFrame, framesMap, activeItem };
 }
 
+let isDone = false;
 function finalizeResponse(framesMap) {
+  if (isDone) return;
+  isDone = true;
+
+  const safeFramesMap = framesMap && typeof framesMap === "object" ? framesMap : {};
   const reqFrameId = getRequestedFrameId();
-  const { cfc, currentWidgetFrame, activeItem } = buildFilterConfigFromFrames(framesMap, reqFrameId);
+  const { cfc, currentWidgetFrame, activeItem } = buildFilterConfigFromFrames(safeFramesMap, reqFrameId);
 
   remoteEntries["widget_frame_event"] = JSON.stringify(currentWidgetFrame);
   remoteEntries["camera_filter_config"] = JSON.stringify(cfc);
@@ -2050,9 +2045,9 @@ function finalizeResponse(framesMap) {
     cameraFilterConfig: cfc
   });
   remoteEntries["frames_catalog"] = JSON.stringify({
-    total: Object.keys(framesMap).length,
+    total: Object.keys(safeFramesMap).length,
     activeFrame: activeItem,
-    frames: framesMap
+    frames: safeFramesMap
   });
 
   [
@@ -2060,9 +2055,7 @@ function finalizeResponse(framesMap) {
     "holiday_filters_enabled", "ai_filters_enabled", "ai_filters_free", "holiday_filters_free",
     "free_filters_enabled", "filter_selection_enabled", "camera_filter_sheet_selection_enabled", "sheet_filters_selectable",
     "dismiss_filter_sheet_on_select", "allows_custom_filters", "all_filters_free", "unlocked_filters", "is_us_user",
-    "is_gold", "has_gold", "is_gold_user", "user_is_gold", "gold_user", "gold_active",
-    "photobooth_enabled", "photo_booth_enabled", "photobooth_mode_enabled", "photobooth_free",
-    "multi_photo_enabled", "multi_capture_enabled"
+    "is_gold", "has_gold", "is_gold_user", "user_is_gold", "gold_user", "gold_active"
   ].forEach(function (k) { remoteEntries[k] = "true"; });
 
   [
@@ -2071,13 +2064,12 @@ function finalizeResponse(framesMap) {
     "require_gold_for_filters", "require_gold_for_filter", "requires_gold_for_filters", "requires_gold_for_filter",
     "requires_gold_for_camera_filters", "camera_filter_requires_gold", "camera_filters_require_gold", "ai_filter_requires_gold",
     "ai_filters_require_gold", "filter_requires_gold", "filters_require_gold", "filtered_image_requires_gold",
-    "filtered_images_require_gold", "filtered_image_gold_only", "filtered_images_gold_only",
-    "photobooth_requires_gold", "photobooth_gold_only"
+    "filtered_images_require_gold", "filtered_image_gold_only", "filtered_images_gold_only"
   ].forEach(function (k) { remoteEntries[k] = "false"; });
 
   remoteEntries["country_code"] = "US";
   remoteEntries["region_code"] = "US";
-  remoteEntries["camera_filter_max_count"] = String(Math.max(200, Object.keys(framesMap).length + 20));
+  remoteEntries["camera_filter_max_count"] = String(Math.max(200, Object.keys(safeFramesMap).length + 20));
   remoteEntries["max_camera_filters"] = remoteEntries["camera_filter_max_count"];
   remoteEntries["cache_ttl_seconds"] = "0";
   remoteEntries["client_cache_ttl_sec"] = "0";
