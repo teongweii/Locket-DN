@@ -1,7 +1,7 @@
 /**
  * =============================================================================
  *   🚀 LOCKET GOLD VIP - FIREBASE REMOTE CONFIG SCRIPT
- *   Tác giả cấu hình: Trương Phú Trọng (phutrong07 / truongphutrong)
+ *   Tác giả cấu hình: Trương Phú Trọng (teongweii / phutrong07 / truongphutrong)
  *   Repo: https://github.com/teongweii/Locket-DN
  *   Frames Source: https://raw.githubusercontent.com/teongweii/Locket-DN/refs/heads/main/frames.json
  * =============================================================================
@@ -36,7 +36,7 @@ const popupConfig = {
     }
   ],
   "primary_button_title": "Xong",
-  "campaign": "locket_gold_welcome_phutrong07",
+  "campaign": "locket_gold_welcome_teongweii",
   "start_at": "2020-01-01T00:00:00",
   "end_at": "3000-12-31T23:59:59",
   "use_local_time_zone": true
@@ -46,7 +46,7 @@ const popupConfig = {
 // 🖼️ PHẦN 2: CẤU HÌNH KHUNG TIỆN ÍCH WIDGET TỰ CHỌN (WIDGET FRAME)
 // =============================================================================
 const widgetFrameConfig = {
-  "uid": "custom_frame_phutrong07",
+  "uid": "custom_frame_teongweii",
   "url": "",
   "name": "",
   "category": "",
@@ -183,10 +183,10 @@ const overlayItems = [
             "type": "emoji"
           },
           "max_lines": 1,
-          "text": "github.com/phutrong07",
+          "text": "github.com/teongweii/Locket-DN",
           "localized_text": {
-            "en": "github.com/phutrong07",
-            "vn": "github.com/phutrong07"
+            "en": "github.com/teongweii/Locket-DN",
+            "vn": "github.com/teongweii/Locket-DN"
           },
           "text_color": "#1E293B",
           "type": "static_content"
@@ -280,8 +280,7 @@ const overlayItems = [
           "type": "static_content"
         }
       },
-      {
-        "overlay_id": "caption:nang_am_xa_dan",
+      {"overlay_id": "caption:nang_am_xa_dan",
         "source": "remote",
         "caption": {
           "background": {
@@ -1554,9 +1553,9 @@ const remoteEntries = {
   "unsend_message_enabled": "true",
   "lunar_new_year_app_icon_enabled": "true",
   "year_of_the_horse_icon_enabled": "true",
-  "settings_instagram_url": "https://github.com/phutrong07",
+  "settings_instagram_url": "https://github.com/teongweii",
   "settings_tiktok_url": "https://locket.cam/truongphutrong",
-  "settings_twitter_url": "https://github.com/phutrong07",
+  "settings_twitter_url": "https://github.com/teongweii",
   "help_center_url": "https://github.com/teongweii/Locket-DN",
   "safety_center_url": "https://github.com/teongweii/Locket-DN",
   "parent_center_url": "https://github.com/teongweii/Locket-DN",
@@ -1786,7 +1785,7 @@ const remoteEntries = {
 };
 
 // =============================================================================
-// 🖼️ PHẦN 5: NẠP TOÀN BỘ 167 KHUNG TỪ frames.json (THAY THẾ BỘ KHUNG CŨ)
+// 🖼️ PHẦN 5: NẠP TOÀN BỘ KHUNG TỪ frames.json (THAY THẾ BỘ KHUNG CŨ)
 // =============================================================================
 function normalizeFramesMap(rawData) {
   const result = {};
@@ -1921,7 +1920,7 @@ function buildFilterConfigFromFrames(framesMap, requestedId) {
   }
 
   const sheetGroups = Object.entries(groupedByCategory).map(([catName, ids], idx) => ({
-    id: `group_phutrong_${idx}`,
+    id: `group_teongweii_${idx}`,
     title: { en: catName, vi: catName, vn: catName },
     filterIds: ids,
     filter_ids: ids,
@@ -2023,7 +2022,7 @@ function finalizeResponse(framesMap) {
 
   obj["state"] = "UPDATE";
   obj["templateVersion"] = String(Date.now());
-  obj["Attention"] = "Configured for Trương Phú Trọng (@truongphutrong) — github.com/phutrong07";
+  obj["Attention"] = "Configured for Trương Phú Trọng (@truongphutrong) — github.com/teongweii/Locket-DN";
 
   $done({ body: JSON.stringify(obj) });
 }
