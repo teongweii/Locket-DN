@@ -1,14 +1,19 @@
 /**
  * =============================================================================
  *   🚀 LOCKET GOLD VIP - FIREBASE REMOTE CONFIG SCRIPT
- *   Tác giả: Two1710
- *   Hỗ trợ: https://github.com/Two1710/Locket-DN
+ *   Tác giả cấu hình: Trương Phú Trọng (phutrong07 / truongphutrong)
+ *   Repo: https://github.com/teongweii/Locket-DN
+ *   Frames Source: https://raw.githubusercontent.com/teongweii/Locket-DN/refs/heads/main/frames.json
  * =============================================================================
  */
 
+const FRAMES_SOURCE_URL = "https://raw.githubusercontent.com/teongweii/Locket-DN/refs/heads/main/frames.json";
+const FRAME_CACHE_KEY = "TEONGWEII_FRAMES_CACHE_V1";
+const SELECTED_FRAME_KEY = "TEONGWEII_SELECTED_FRAME_ID";
+
 let obj = {};
 try {
-  obj = JSON.parse($response.body || '{}');
+  obj = JSON.parse($response.body || "{}");
 } catch (e) {
   obj = {};
 }
@@ -17,22 +22,21 @@ obj.entries = obj.entries || {};
 
 // =============================================================================
 // 📢 PHẦN 1: THÔNG BÁO POPUP KHI LÊN GOLD THÀNH CÔNG
-// (Bạn có thể tự do sửa tiêu đề, lời nhắn và link ảnh tại đây)
 // =============================================================================
 const popupConfig = {
   "tag": "LOCKET GOLD",
   "tag_gradient": true,
   "tag_style": "gold_gradient",
-  "title": "Thông Báo! 😎",
+  "title": "Thông Báo! 🪐",
   "feature_set": [
     {
-      "title": "Cao Dương Nghĩa ( Two ) ✨",
-      "body": "Đã kích hoạt thành công Locket Gold VIP 💛",
-      "imageURL": "https://raw.githubusercontent.com/Two1710/Locket-DN/refs/heads/main/assets/banner.jpg"
+      "title": "Trương Phú Trọng ✨",
+      "body": "Đã kích hoạt thành công Locket Gold VIP (@truongphutrong) 🌺",
+      "imageURL": "https://raw.githubusercontent.com/teongweii/Locket-DN/refs/heads/main/assets/banner.jpg"
     }
   ],
   "primary_button_title": "Xong",
-  "campaign": "locket_gold_welcome_v3",
+  "campaign": "locket_gold_welcome_phutrong07",
   "start_at": "2020-01-01T00:00:00",
   "end_at": "3000-12-31T23:59:59",
   "use_local_time_zone": true
@@ -40,12 +44,15 @@ const popupConfig = {
 
 // =============================================================================
 // 🖼️ PHẦN 2: CẤU HÌNH KHUNG TIỆN ÍCH WIDGET TỰ CHỌN (WIDGET FRAME)
-// (Bạn có thể thay đổi link ảnh PNG khung viền trong suốt của bạn tại đây)
 // =============================================================================
 const widgetFrameConfig = {
-  "uid": "custom_frame_twodn",
-  "url": "", // Dán link ảnh khung viền PNG trong suốt của BẠN vào đây (để trống = không dùng khung)
-  "placement": "below", // "below" (nằm dưới) hoặc "above" (nằm đè lên viền widget)
+  "uid": "custom_frame_phutrong07",
+  "url": "",
+  "name": "",
+  "category": "",
+  "bg": "#202020",
+  "slots": 1,
+  "placement": "below",
   "use_local_time_zone": true,
   "start_at": "2020-01-01T00:00:00",
   "end_at": "2099-12-31T23:59:59"
@@ -53,13 +60,12 @@ const widgetFrameConfig = {
 
 // =============================================================================
 // 🏷️ PHẦN 3: DANH SÁCH THỨ TỰ CÁC NHÃN CAPTION TRÊN CAMERA (DYNAMIC CAPTIONS)
-// (Mỗi dòng là 1 nhãn, bạn có thể thêm mới, xóa bớt hoặc đảo vị trí nhãn)
 // =============================================================================
 const overlayDynamicCaptions = [
-  "twodn_vip",      // Nút 1: Tên cá nhân / Admin
-  "twodn_web",      // Nút 2: Website / Kênh 
-  "twodn_gold",     // Nút 3: Locket Gold 
-  "twodn_quote",    // Nút 4: Slogan / Quote 
+  "phutrong_vip",
+  "phutrong_locket",
+  "phutrong_gold",
+  "phutrong_quote",
   "standard",
   "poll",
   "color_palette",
@@ -77,79 +83,68 @@ const overlayDynamicCaptions = [
   "ootd",
   "miss_you",
   "custom",
-  "phunu_2010",
-  "halloween_2026"
+  "christmas_2026"
 ];
 
 // =============================================================================
-// 🎨 PHẦN 3: CHI TIẾT CÁC NHÓM NHÃN DÁN ĐƯỢC TẠO RA (OVERLAY ITEMS)
-// (Định nghĩa màu sắc Gradient, Icon Emoji, Text chữ cho từng nhãn dán)
+// 🎨 PHẦN 3B: CHI TIẾT CÁC NHÓM NHÃN DÁN ĐƯỢC TẠO RA (OVERLAY ITEMS)
 // =============================================================================
 const overlayItems = [
   {
-    "section": "👑 Độc Quyền Two ( DN )",
+    "section": "🎨 Trương Phú Trọng 🪐",
     "items": [
-      // -----------------------------------------------------------------------
-      // 👑 NÚT 1: TÊN BẠN / ADMIN
-      // -----------------------------------------------------------------------
       {
-        "overlay_id": "caption:twodn_vip",
+        "overlay_id": "caption:phutrong_vip",
         "source": "remote",
         "caption": {
           "background": {
             "colors": [
-              "#0052D4",
-              "#4364F7",
-              "#6FB1FC"
+              "#FF9A9E",
+              "#FECFEF",
+              "#F6D365"
             ]
           },
           "icon": {
-            "data": "👑",
+            "data": "🪐",
             "type": "emoji"
           },
           "max_lines": 1,
-          "text": "Two ( DN )",
+          "text": "Trương Phú Trọng",
           "localized_text": {
-            "en": "Two ( DN )",
-            "vn": "Two ( DN )"
+            "en": "Trương Phú Trọng",
+            "vn": "Trương Phú Trọng"
+          },
+          "text_color": "#2D132C",
+          "type": "static_content"
+        }
+      },
+      {
+        "overlay_id": "caption:phutrong_locket",
+        "source": "remote",
+        "caption": {
+          "background": {
+            "colors": [
+              "#FFB6C1",
+              "#FF758C",
+              "#FF7EB3"
+            ]
+          },
+          "icon": {
+            "data": "🌺",
+            "type": "emoji"
+          },
+          "max_lines": 1,
+          "text": "locket.cam/truongphutrong",
+          "localized_text": {
+            "en": "locket.cam/truongphutrong",
+            "vn": "locket.cam/truongphutrong"
           },
           "text_color": "#FFFFFF",
           "type": "static_content"
         }
       },
-      // -----------------------------------------------------------------------
-      // 🌐 NÚT 2: ĐÂY CHÍNH LÀ NÚT "twodn.COM" (Bạn sửa tên ở 'vn' và 'text')
-      // -----------------------------------------------------------------------
       {
-        "overlay_id": "caption:twodn_web",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#0F2027",
-              "#203A43",
-              "#2C5364"
-            ]
-          },
-          "icon": {
-            "data": "🌐",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Two ( DN )",
-          "localized_text": {
-            "en": "Two ( DN )",
-            "vn": "FB: Van Nguyen (Den)"
-          },
-          "text_color": "#00E5FF",
-          "type": "static_content"
-        }
-      },
-      // -----------------------------------------------------------------------
-      // 💛 NÚT 3: ĐÂY CHÍNH LÀ NÚT "LocketLAM" (Bạn sửa tên ở 'vn' và 'text')
-      // -----------------------------------------------------------------------
-      {
-        "overlay_id": "caption:twodn_gold",
+        "overlay_id": "caption:phutrong_gold",
         "source": "remote",
         "caption": {
           "background": {
@@ -159,7 +154,7 @@ const overlayItems = [
             ]
           },
           "icon": {
-            "data": "💛",
+            "data": "🌷",
             "type": "emoji"
           },
           "max_lines": 1,
@@ -172,31 +167,28 @@ const overlayItems = [
           "type": "static_content"
         }
       },
-      // -----------------------------------------------------------------------
-      // 🐳 NÚT 4: SLOGAN / QUOTE (Bug là tính năng)
-      // -----------------------------------------------------------------------
       {
-        "overlay_id": "caption:twodn_quote",
+        "overlay_id": "caption:phutrong_quote",
         "source": "remote",
         "caption": {
           "background": {
             "colors": [
-              "#0A192F",
-              "#172A45",
-              "#304D6D"
+              "#FAD0C4",
+              "#FFD1FF",
+              "#A1C4FD"
             ]
           },
           "icon": {
-            "data": "🐳",
+            "data": "🤭",
             "type": "emoji"
           },
           "max_lines": 1,
-          "text": "Bug là tính năng",
+          "text": "github.com/phutrong07",
           "localized_text": {
-            "en": "Bug là tính năng",
-            "vn": "Bug là tính năng"
+            "en": "github.com/phutrong07",
+            "vn": "github.com/phutrong07"
           },
-          "text_color": "#64FFDA",
+          "text_color": "#1E293B",
           "type": "static_content"
         }
       }
@@ -1388,83 +1380,17 @@ const overlayItems = [
   {
     "section": "🎨 General",
     "items": [
-      {
-        "overlay_id": "caption:standard",
-        "source": "local",
-        "caption": {
-          "type": "standard"
-        }
-      },
-      {
-        "overlay_id": "caption:review",
-        "source": "local",
-        "caption": {
-          "type": "review"
-        }
-      },
-      {
-        "overlay_id": "caption:music",
-        "source": "local",
-        "caption": {
-          "type": "music"
-        }
-      },
-      {
-        "overlay_id": "caption:location",
-        "source": "local",
-        "caption": {
-          "type": "location"
-        }
-      },
-      {
-        "overlay_id": "caption:weather",
-        "source": "local",
-        "caption": {
-          "type": "weather"
-        }
-      },
-      {
-        "overlay_id": "caption:time",
-        "source": "local",
-        "caption": {
-          "type": "time"
-        }
-      },
-      {
-        "overlay_id": "caption:streak",
-        "source": "local",
-        "caption": {
-          "type": "streak"
-        }
-      },
-      {
-        "overlay_id": "caption:star_sign",
-        "source": "local",
-        "caption": {
-          "type": "star_sign"
-        }
-      },
-      {
-        "overlay_id": "caption:poll",
-        "source": "local",
-        "caption": {
-          "type": "poll"
-        }
-      },
-      {
-        "overlay_id": "caption:color_palette",
-        "source": "local",
-        "caption": {
-          "type": "color_palette"
-        }
-      },
-      {
-        "overlay_id": "caption:locket_count",
-        "source": "local",
-        "caption": {
-          "type": "locket_count"
-        }
-      }
+      { "overlay_id": "caption:standard", "source": "local", "caption": { "type": "standard" } },
+      { "overlay_id": "caption:review", "source": "local", "caption": { "type": "review" } },
+      { "overlay_id": "caption:music", "source": "local", "caption": { "type": "music" } },
+      { "overlay_id": "caption:location", "source": "local", "caption": { "type": "location" } },
+      { "overlay_id": "caption:weather", "source": "local", "caption": { "type": "weather" } },
+      { "overlay_id": "caption:time", "source": "local", "caption": { "type": "time" } },
+      { "overlay_id": "caption:streak", "source": "local", "caption": { "type": "streak" } },
+      { "overlay_id": "caption:star_sign", "source": "local", "caption": { "type": "star_sign" } },
+      { "overlay_id": "caption:poll", "source": "local", "caption": { "type": "poll" } },
+      { "overlay_id": "caption:color_palette", "source": "local", "caption": { "type": "color_palette" } },
+      { "overlay_id": "caption:locket_count", "source": "local", "caption": { "type": "locket_count" } }
     ]
   },
   {
@@ -1474,47 +1400,12 @@ const overlayItems = [
         "overlay_id": "caption:halloween_2026",
         "source": "remote",
         "caption": {
-          "background": {
-            "colors": [
-              "#150804",
-              "#C8540D"
-            ]
-          },
-          "icon": {
-            "data": "🎃",
-            "type": "emoji"
-          },
+          "background": { "colors": ["#150804", "#C8540D"] },
+          "icon": { "data": "🎃", "type": "emoji" },
           "max_lines": 1,
           "text": "Halloween",
-          "localized_text": {
-            "en": "Halloween",
-            "vn": "Halloween"
-          },
+          "localized_text": { "en": "Halloween", "vn": "Halloween" },
           "text_color": "#FFB182",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:autumn_2026",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FFE0A0",
-              "#F6A53A"
-            ]
-          },
-          "icon": {
-            "data": "🍂",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Xin chào Mùa Thu",
-          "localized_text": {
-            "en": "Xin chào Mùa Thu",
-            "vn": "Xin chào Mùa Thu"
-          },
-          "text_color": "#FFFFFF",
           "type": "static_content"
         }
       },
@@ -1522,22 +1413,11 @@ const overlayItems = [
         "overlay_id": "caption:christmas_eve_2026",
         "source": "remote",
         "caption": {
-          "background": {
-            "colors": [
-              "#2FA85F",
-              "#176B3A"
-            ]
-          },
-          "icon": {
-            "data": "🕯️",
-            "type": "emoji"
-          },
+          "background": { "colors": ["#2FA85F", "#176B3A"] },
+          "icon": { "data": "🕯️", "type": "emoji" },
           "max_lines": 1,
           "text": "Giáng sinh an lành",
-          "localized_text": {
-            "en": "Giáng sinh an lành",
-            "vn": "Giáng sinh an lành"
-          },
+          "localized_text": { "en": "Giáng sinh an lành", "vn": "Giáng sinh an lành" },
           "text_color": "#FFFFFF",
           "type": "static_content"
         }
@@ -1546,22 +1426,11 @@ const overlayItems = [
         "overlay_id": "caption:christmas_day_2026",
         "source": "remote",
         "caption": {
-          "background": {
-            "colors": [
-              "#E53935",
-              "#A81818"
-            ]
-          },
-          "icon": {
-            "data": "🎄",
-            "type": "emoji"
-          },
+          "background": { "colors": ["#E53935", "#A81818"] },
+          "icon": { "data": "🎄", "type": "emoji" },
           "max_lines": 1,
           "text": "Giáng sinh an lành",
-          "localized_text": {
-            "en": "Giáng sinh an lành",
-            "vn": "Giáng sinh an lành"
-          },
+          "localized_text": { "en": "Giáng sinh an lành", "vn": "Giáng sinh an lành" },
           "text_color": "#FFFFFF",
           "type": "static_content"
         }
@@ -1570,2152 +1439,12 @@ const overlayItems = [
         "overlay_id": "caption:new_years_eve_2026",
         "source": "remote",
         "caption": {
-          "background": {
-            "colors": [
-              "#FFC64B",
-              "#FFEDBF"
-            ]
-          },
-          "icon": {
-            "data": "🥂",
-            "type": "emoji"
-          },
+          "background": { "colors": ["#FFC64B", "#FFEDBF"] },
+          "icon": { "data": "🥂", "type": "emoji" },
           "max_lines": 1,
           "text": "Xin chào 2027!",
-          "localized_text": {
-            "en": "Xin chào 2027!",
-            "vn": "Xin chào 2027!"
-          },
+          "localized_text": { "en": "Xin chào 2027!", "vn": "Xin chào 2027!" },
           "text_color": "#643F00",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:new_years_day_2027",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#3B00EC",
-              "#823FFF"
-            ]
-          },
-          "icon": {
-            "data": "💫",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Xin chào 2027!",
-          "localized_text": {
-            "en": "Xin chào 2027!",
-            "vn": "Xin chào 2027!"
-          },
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:new_years_day_2027_alternate",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FF0062",
-              "#FF783F"
-            ]
-          },
-          "max_lines": 1,
-          "text": "2027",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      }
-    ]
-  },
-  {
-    "section": "🎨 Decorative by Locket",
-    "items": [
-      {
-        "overlay_id": "caption:toi_nho_em",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FFFFFF",
-              "#6D9EEB"
-            ]
-          },
-          "max_lines": 1,
-          "text": "보고 싶어 🥺",
-          "text_color": "#000000E6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:party_time",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#5EFFF5",
-              "#FCFF57"
-            ]
-          },
-          "icon": {
-            "data": "🪩",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Party Time!",
-          "text_color": "#000000E6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:good_morning",
-        "source": "remote",
-        "daily_start_hour": 5,
-        "daily_end_hour": 10,
-        "caption": {
-          "background": {
-            "colors": [
-              "#EF7402",
-              "#EABF0F"
-            ]
-          },
-          "icon": {
-            "data": "☀️",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Good morning",
-          "text_color": "#FFFFFFE5",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:goodnight",
-        "source": "remote",
-        "daily_start_hour": 19.5,
-        "daily_end_hour": 24,
-        "caption": {
-          "background": {
-            "colors": [
-              "#370C6F",
-              "#575CD4"
-            ]
-          },
-          "icon": {
-            "data": "🌙",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Goodnight",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:ootd",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FFFFFF",
-              "#DBDBDB"
-            ]
-          },
-          "icon": {
-            "data": "🕶",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "OOTD",
-          "text_color": "#101010E6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:miss_you",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#EC0C00",
-              "#FF493F"
-            ]
-          },
-          "icon": {
-            "data": "🥰",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Miss you",
-          "text_color": "#FFFFFFDB",
-          "type": "static_content"
-        }
-      }
-    ]
-  },
-  {
-    "section": "🎨 Decorative by Two1710",
-    "items": [
-      {
-        "overlay_id": "caption:lamdev",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#B8E7FF",
-              "#A8F5D0",
-              "#DCCBFF"
-            ]
-          },
-          "max_lines": 1,
-          "text": "💻 Two1710",
-          "text_color": "#183153",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:feeling_cute",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#F8BBD0",
-              "#E91E63"
-            ]
-          },
-          "icon": {
-            "data": "🌷",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Feeling Cute",
-          "localized_text": {
-            "en": "Feeling Cute",
-            "vn": "Cảm thấy dthw"
-          },
-          "text_color": "#FFFFFFE5",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:cu",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FFD6A5",
-              "#FFF1A8",
-              "#FFC4D6"
-            ]
-          },
-          "max_lines": 1,
-          "text": "Cu 🐎",
-          "text_color": "#633B24",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:wedding_time",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FFE4E1",
-              "#E73C7E"
-            ]
-          },
-          "icon": {
-            "data": "💍",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Wedding Time!",
-          "localized_text": {
-            "en": "Wedding Time!",
-            "vn": "Đám cưới nè!"
-          },
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:cam_thay_hanh_phuc",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#EC407A",
-              "#F8BBD0"
-            ]
-          },
-          "icon": {
-            "data": "🇻🇳",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Cảm thấy hạnh phúc",
-          "localized_text": {
-            "en": "Feeling Happy",
-            "vn": "Cảm thấy hạnh phúc"
-          },
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:coffee_time",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#4E342E",
-              "#8D6E63"
-            ]
-          },
-          "icon": {
-            "data": "☕",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Coffee Time!",
-          "localized_text": {
-            "en": "Coffee Time!",
-            "vn": "Giờ uống cà phê!"
-          },
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:snake_vibes",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#2E7D32",
-              "#66BB6A"
-            ]
-          },
-          "icon": {
-            "data": "🐍",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Snake Vibes",
-          "localized_text": {
-            "en": "Snake Vibes",
-            "vn": "Chất rắn"
-          },
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:mixue_time",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FFF9C4",
-              "#F8BBD0"
-            ]
-          },
-          "icon": {
-            "data": "🍦",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Mixue Time!",
-          "localized_text": {
-            "en": "Mixue Time!",
-            "vn": "Giờ Mixue!"
-          },
-          "text_color": "#000000E6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:locket_time",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#ECEFF1",
-              "#B3E5FC"
-            ]
-          },
-          "icon": {
-            "data": "📷",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Locket Time!",
-          "text_color": "#000000E6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:cinema_time",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#1A237E",
-              "#455A64"
-            ]
-          },
-          "icon": {
-            "data": "🎬",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Cinema Time!",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:dating_time",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#E91E63",
-              "#F44336"
-            ]
-          },
-          "icon": {
-            "data": "💕",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Dating Time!",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:graduation_day",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#1A237E",
-              "#283593"
-            ]
-          },
-          "icon": {
-            "data": "🎓",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Happy Graduation Day!",
-          "localized_text": {
-            "en": "Happy Graduation Day!",
-            "vn": "Chúc mừng tốt nghiệp!"
-          },
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:shopping_time",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#B3E5FC",
-              "#FFFFFF"
-            ]
-          },
-          "icon": {
-            "data": "🛍️",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Shopping Time!",
-          "localized_text": {
-            "en": "Shopping Time!",
-            "vn": "Giờ mua sắm!"
-          },
-          "text_color": "#000000E6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:dinner_time",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FFCCBC",
-              "#FF8A80"
-            ]
-          },
-          "icon": {
-            "data": "🍽️",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Dinner Time!",
-          "localized_text": {
-            "en": "Dinner Time!",
-            "vn": "Giờ ăn tối!"
-          },
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:chilling_time",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#E1BEE7",
-              "#F8BBD0"
-            ]
-          },
-          "icon": {
-            "data": "🌴",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Chilling Time!",
-          "localized_text": {
-            "en": "Chilling Time!",
-            "vn": "Giờ thư giãn!"
-          },
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      }
-    ]
-  },
-  {
-    "section": "🌸 Độc lạ",
-    "items": [
-      {
-        "overlay_id": "caption:xin_vinh_biet_cu",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#232526",
-              "#414345"
-            ]
-          },
-          "icon": {
-            "data": "🕯️",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Xin vĩnh biệt cụ",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:chay_ngay_di",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#D31027",
-              "#EA384D"
-            ]
-          },
-          "icon": {
-            "data": "🏃💨",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Chạy ngay đi",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:cu_tu_tu_khoai_se_nhu",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#56AB2F",
-              "#A8E063"
-            ]
-          },
-          "icon": {
-            "data": "🥔",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Cứ từ từ khoai sẽ nhừ",
-          "text_color": "#000000E6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:kiem_tra_nhan_pham",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#654EA3",
-              "#EAAFC8"
-            ]
-          },
-          "icon": {
-            "data": "🎲",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Kiểm tra nhân phẩm",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:doc_so_tai_khoan",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#1E90FF",
-              "#00D4FF"
-            ]
-          },
-          "icon": {
-            "data": "💳",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "đọc số tài khoản",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:ai_so_thi_di_ve",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#B71C1C",
-              "#FF5722"
-            ]
-          },
-          "icon": {
-            "data": "🏃",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "ai sợ thì đi về",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:con_cai_nit",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#D7CCC8",
-              "#8D6E63"
-            ]
-          },
-          "icon": {
-            "data": "🧶",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "còn cái nịt",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:canh_bao_co_hat",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#9C27B0",
-              "#E91E63"
-            ]
-          },
-          "icon": {
-            "data": "🎤",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "cảnh báo có hát",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:than_chua_ma_don",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#607D8B",
-              "#37474F"
-            ]
-          },
-          "icon": {
-            "data": "😔",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Thân chưa mà dỡn",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:ai_muon",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#E91E63",
-              "#F44336"
-            ]
-          },
-          "icon": {
-            "data": "🤔",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Ai mượn?",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:hay_ra_de_qua_a",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FFF59D",
-              "#80DEEA"
-            ]
-          },
-          "icon": {
-            "data": "🥺",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Hay ra dẻ quá à!",
-          "text_color": "#000000E6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:giam_suc_manh_con_tuong",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#4CAF50",
-              "#00BCD4"
-            ]
-          },
-          "icon": {
-            "data": "🎮",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Giảm sức mạnh con tướng",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:mac_co_qua_hai_oi",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FFB74D",
-              "#F8BBD0"
-            ]
-          },
-          "icon": {
-            "data": "😭",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Mắc cỡ quá hai ơi",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:minh_la_lop",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#263238",
-              "#455A64"
-            ]
-          },
-          "icon": {
-            "data": "🛞",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Mình là lốp",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:dep_trai_co_gi_sai",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FF5722",
-              "#FFC107"
-            ]
-          },
-          "icon": {
-            "data": "😎",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Đẹp trai có gì sai",
-          "text_color": "#000000E6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:mong_ton_hoa_sen",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#D8B4E2",
-              "#F8BBD0"
-            ]
-          },
-          "icon": {
-            "data": "🪷",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Mong tôn hoa sen thấy cảnh này",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:dam_nhau_khong",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#E53935",
-              "#FF7043"
-            ]
-          },
-          "icon": {
-            "data": "🥊",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "đấm nhau không",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:sieu_cap_ba_khi",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#EC407A",
-              "#F44336"
-            ]
-          },
-          "icon": {
-            "data": "🐉",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "siêu cấp bá khí",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:du_an_ma",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#263238",
-              "#455A64"
-            ]
-          },
-          "icon": {
-            "data": "👻",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "dự án ma",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:doi_roi",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FF5F6D",
-              "#FFC371"
-            ]
-          },
-          "icon": {
-            "data": "😤",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Dỗi rồi",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:dang_ban_tuong_tu",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#1A2980",
-              "#26D0CE"
-            ]
-          },
-          "icon": {
-            "data": "💭",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Đang bận tương tư",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:mo_hon_nhung_tam_hien",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FFB75E",
-              "#ED8F03"
-            ]
-          },
-          "icon": {
-            "data": "🐤",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Mỏ hỗn nhưng tâm hiền",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:muon_duoc_om",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FF9A9E",
-              "#FECFEF"
-            ]
-          },
-          "icon": {
-            "data": "🫂",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Muốn được ôm",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      }
-    ]
-  },
-  {
-    "section": "🌸 Trend TikTok",
-    "items": [
-      {
-        "overlay_id": "caption:hoi_chieu_troi_mua",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#546E7A",
-              "#263238"
-            ]
-          },
-          "icon": {
-            "data": "🌧️",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Hồi chiều trời mưa...",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:con_vien_la_lan",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#12C2E9",
-              "#F64F59"
-            ]
-          },
-          "icon": {
-            "data": "🍂",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "côn viên lá làn",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:tuyet_doi_khong_nghe",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FF416C",
-              "#FF4B2B"
-            ]
-          },
-          "icon": {
-            "data": "🙉",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Tuyệt đối không nghe",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:flex_den_hoi_tho_cuoi",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#F7971E",
-              "#FFD200"
-            ]
-          },
-          "icon": {
-            "data": "💎",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Flex đến hơi thở cuối",
-          "text_color": "#000000E6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:overthinking_vai_chuong",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#2C3E50",
-              "#4CA1AF"
-            ]
-          },
-          "icon": {
-            "data": "🤯",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Overthinking vai chưởng",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:chan_bo_may_di",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#870000",
-              "#190A05"
-            ]
-          },
-          "icon": {
-            "data": "🙄",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Chan bố mày đi",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:oach_xa_lach",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#11998E",
-              "#38EF7D"
-            ]
-          },
-          "icon": {
-            "data": "🥬",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "oách xà lách",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:ua_alo",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#8E2DE2",
-              "#4A00E0"
-            ]
-          },
-          "icon": {
-            "data": "📞",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Ủa alo",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:ke_chuyen_nghe_choi",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#8A2387",
-              "#E94057"
-            ]
-          },
-          "icon": {
-            "data": "🍿",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Kể chuyện nghe chơi",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:hom_nay_toi_buon",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#141E30",
-              "#243B55"
-            ]
-          },
-          "icon": {
-            "data": "🥀",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "hôm nay tôi buồn",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:xinh_dep_tuyet_voi",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FC5C7D",
-              "#6A82FB"
-            ]
-          },
-          "icon": {
-            "data": "💅",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Xinh đẹp tuyệt vời",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:tram_cam_nhe",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#1F1C2C",
-              "#928DAB"
-            ]
-          },
-          "icon": {
-            "data": "🫠",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Trầm cảm nhẹ",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:chua_du_wow",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FF5349",
-              "#EB0C00"
-            ]
-          },
-          "icon": {
-            "data": "⭐",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Chưa đủ wow",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:boc_trung_sit_rit",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#9C27B0",
-              "#7B1FA2"
-            ]
-          },
-          "icon": {
-            "data": "🎁",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Bóc trúng sít rịt",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:hen_lam_moi_xui_duoc_vay_a",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#00BCD4",
-              "#0097A7"
-            ]
-          },
-          "icon": {
-            "data": "😅",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Hèn lắm mới xui được vậy á",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:ra_duong_ne_moi_anh",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#2196F3",
-              "#1976D2"
-            ]
-          },
-          "icon": {
-            "data": "👤",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Ra đường nể mỗi anh",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:cung_cung_di",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FFC107",
-              "#FFA000"
-            ]
-          },
-          "icon": {
-            "data": "🚀",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Cũng cứng đi",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:tuyet_doi_dien_anh",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#455A64",
-              "#263238"
-            ]
-          },
-          "icon": {
-            "data": "📷",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Tuyệt đối điện ảnh",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:du_ba_khi_chua",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FF5722",
-              "#E64A19"
-            ]
-          },
-          "icon": {
-            "data": "⚡",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Đủ bá khí chưa",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:ua_alo",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#9C27B0",
-              "#7B1FA2"
-            ]
-          },
-          "icon": {
-            "data": "❓",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Ủa alo?",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:cai_gi_vay_troi",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#F44336",
-              "#D32F2F"
-            ]
-          },
-          "icon": {
-            "data": "❗",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Cái gì vậy trời",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:nay_la_het_cuu",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#607D8B",
-              "#455A64"
-            ]
-          },
-          "icon": {
-            "data": "❌",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Này là hết cứu",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:qua_la_dien_anh",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#26A69A",
-              "#00897B"
-            ]
-          },
-          "icon": {
-            "data": "📷",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Quá là điện ảnh",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      }
-    ]
-  },
-  {
-    "section": "Gen Z Life 🩻",
-    "items": [
-      {
-        "overlay_id": "caption:hao_han",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#114357",
-              "#F29492"
-            ]
-          },
-          "icon": {
-            "data": "🗡️",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Hảo hán",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:cam_lanh",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#2193B0",
-              "#6DD5ED"
-            ]
-          },
-          "icon": {
-            "data": "🤧",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Cảm lạnh",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:bat_luc",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#2C3E50",
-              "#3498DB"
-            ]
-          },
-          "icon": {
-            "data": "🏳️",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Bất lực",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:xin_lui_duoc_chua",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#F6D365",
-              "#FDA085"
-            ]
-          },
-          "icon": {
-            "data": "🥺",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Xin lũi được chưa",
-          "text_color": "#000000",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:rot_nuoc_mat",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#1CB5E0",
-              "#000046"
-            ]
-          },
-          "icon": {
-            "data": "😭",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Rớt nước mắt",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:guc_nga",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#3A1C71",
-              "#D76D77"
-            ]
-          },
-          "icon": {
-            "data": "📉",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Gục ngã",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:tien_dinh",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#C33764",
-              "#1D2671"
-            ]
-          },
-          "icon": {
-            "data": "🌪️",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Tiền đình",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:che_manh",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FF4E50",
-              "#F9D423"
-            ]
-          },
-          "icon": {
-            "data": "👎",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Chê mạnh",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:xinh_gai_an_phim_1",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#F77062",
-              "#FE5196"
-            ]
-          },
-          "icon": {
-            "data": "💅",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Xinh gái ấn phím 1",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:di_lam_vi_dam_me",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FDC830",
-              "#F37335"
-            ]
-          },
-          "icon": {
-            "data": "🤡",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Đi làm vì đam mê",
-          "text_color": "#FFFFFF",
-          "type": "static_content"
-        }
-      }
-    ]
-  },
-  {
-    "section": "🌸 Meme vui nhộn",
-    "items": [
-      {
-        "overlay_id": "caption:cuoi_xiu",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FFEB3B",
-              "#FF9800"
-            ]
-          },
-          "icon": {
-            "data": "😎",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Cười xỉu",
-          "text_color": "#000000E6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:toang_that_roi",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#F44336",
-              "#B71C1C"
-            ]
-          },
-          "icon": {
-            "data": "🐉",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Toang thật rồi",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:toi_roi_toi_roi",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#673AB7",
-              "#512DA8"
-            ]
-          },
-          "icon": {
-            "data": "❗",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Tới rồi tới rồi",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:khong_the_tin_noi",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#00BCD4",
-              "#0097A7"
-            ]
-          },
-          "icon": {
-            "data": "❓",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Không thể tin nổi",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      }
-    ]
-  },
-  {
-    "section": "🌸 Đời sống",
-    "items": [
-      {
-        "overlay_id": "caption:ngay_moi_vui_ve",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#4CAF50",
-              "#2E7D32"
-            ]
-          },
-          "icon": {
-            "data": "☀️",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Ngày mới vui vẻ",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:ngu_ngon",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#3F51B5",
-              "#1A237E"
-            ]
-          },
-          "icon": {
-            "data": "🌙",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Ngủ ngon",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:an_com_chua",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FF9800",
-              "#F57C00"
-            ]
-          },
-          "icon": {
-            "data": "🍽️",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Ăn cơm chưa?",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:di_choi_khong",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#E91E63",
-              "#C2185B"
-            ]
-          },
-          "icon": {
-            "data": "✈️",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Đi chơi không?",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      }
-    ]
-  },
-  {
-    "section": "🌸 Gen Z Slay",
-    "items": [
-      {
-        "overlay_id": "caption:tinh_hoa_hoi_tu",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FFD700",
-              "#FF8C00"
-            ]
-          },
-          "icon": {
-            "data": "✨",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Tinh hoa hội tụ",
-          "text_color": "#000000E6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:phu_tinh_khong_phu_ban",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#8E2DE2",
-              "#4A00E0"
-            ]
-          },
-          "icon": {
-            "data": "🕶️",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Phụ tình không phụ bản",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:ngoan_xinh_yeu",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FFAFBD",
-              "#FFC3A0"
-            ]
-          },
-          "icon": {
-            "data": "🌸",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Ngoan xinh yêu của ai?",
-          "text_color": "#000000E6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:nhin_la_biet_uy_tin",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#2980B9",
-              "#2C3E50"
-            ]
-          },
-          "icon": {
-            "data": "👌",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Nhìn là biết uy tín",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      }
-    ]
-  },
-  {
-    "section": "🌸 Bất ổn & Khó đỡ",
-    "items": [
-      {
-        "overlay_id": "caption:luon_vui_tuoi",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#00F2FE",
-              "#4FACFE"
-            ]
-          },
-          "icon": {
-            "data": "🤡",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Luôn vui tươi",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:bat_on_that_su",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#636363",
-              "#A2AB58"
-            ]
-          },
-          "icon": {
-            "data": "🫠",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Bất ổn thật sự",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:khong_cam_xuc",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#434343",
-              "#000000"
-            ]
-          },
-          "icon": {
-            "data": "🗿",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Không cảm xúc",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:phu_huynh_dung_xem",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#FF0844",
-              "#FFB199"
-            ]
-          },
-          "icon": {
-            "data": "🙈",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Phụ huynh đừng xem",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      }
-    ]
-  },
-  {
-    "section": "🌸 Check VAR & Hóng hớt",
-    "items": [
-      {
-        "overlay_id": "caption:check_var",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#11998E",
-              "#38EF7D"
-            ]
-          },
-          "icon": {
-            "data": "📺",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Check VAR liền",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:qua_nhieu_su_de_thuong",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#F38181",
-              "#FCE38A"
-            ]
-          },
-          "icon": {
-            "data": "🎀",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Quá nhiều sự dễ thương",
-          "text_color": "#000000E6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:mac_bay_tinh_yeu",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#EE9CA7",
-              "#FFDDE1"
-            ]
-          },
-          "icon": {
-            "data": "💘",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Mắc bẫy tình yêu",
-          "text_color": "#000000E6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:song_gio_phu_doi_trai",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#3A1C71",
-              "#D76D77"
-            ]
-          },
-          "icon": {
-            "data": "🌪️",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Sóng gió phủ đời trai",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      }
-    ]
-  },
-  {
-    "section": "🌸 Góc Deadline & Đi Làm",
-    "items": [
-      {
-        "overlay_id": "caption:deadline_ruot",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#ED213A",
-              "#93291E"
-            ]
-          },
-          "icon": {
-            "data": "🔥",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Deadline dí tụt quần",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:tien_dau_ma_tieu",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#11998E",
-              "#38EF7D"
-            ]
-          },
-          "icon": {
-            "data": "💸",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Tiền đâu mà tiêu",
-          "text_color": "#FFFFFFE6",
-          "type": "static_content"
-        }
-      },
-      {
-        "overlay_id": "caption:nghien_cuu_khoa_hoc",
-        "source": "remote",
-        "caption": {
-          "background": {
-            "colors": [
-              "#0F2027",
-              "#2C5364"
-            ]
-          },
-          "icon": {
-            "data": "☕",
-            "type": "emoji"
-          },
-          "max_lines": 1,
-          "text": "Cần nạp cafein gấp",
-          "text_color": "#FFFFFFE6",
           "type": "static_content"
         }
       }
@@ -3825,13 +1554,13 @@ const remoteEntries = {
   "unsend_message_enabled": "true",
   "lunar_new_year_app_icon_enabled": "true",
   "year_of_the_horse_icon_enabled": "true",
-  "settings_instagram_url": "https://github.com/Two1710/Locket-DN",
-  "settings_tiktok_url": "https://github.com/Two1710/Locket-DN",
-  "settings_twitter_url": "https://github.com/Two1710/Locket-DN",
-  "help_center_url": "https://github.com/Two1710/Locket-DN",
-  "safety_center_url": "https://github.com/Two1710/Locket-DN",
-  "parent_center_url": "https://github.com/Two1710/Locket-DN",
-  "rewarded_referral_rule_url": "https://github.com/Two1710/Locket-DN",
+  "settings_instagram_url": "https://github.com/phutrong07",
+  "settings_tiktok_url": "https://locket.cam/truongphutrong",
+  "settings_twitter_url": "https://github.com/phutrong07",
+  "help_center_url": "https://github.com/teongweii/Locket-DN",
+  "safety_center_url": "https://github.com/teongweii/Locket-DN",
+  "parent_center_url": "https://github.com/teongweii/Locket-DN",
+  "rewarded_referral_rule_url": "https://github.com/teongweii/Locket-DN",
   "history_ads_mode": "off",
   "history_ads_prefetch_count": "0",
   "history_ads_prefetch_immediate": "false",
@@ -3859,7 +1588,6 @@ const remoteEntries = {
   "camera_filter_sheet_selection_enabled": "true",
   "dismiss_filter_sheet_on_select": "true",
   "filter_selection_enabled": "true",
-  "camera_filter_enabled": "true",
   "gold_active": "true",
   "gold_user": "true",
   "is_gold_user": "true",
@@ -3912,59 +1640,6 @@ const remoteEntries = {
   "gold_moments_enabled": "true",
   "gold_moments_free_viewing": "true",
   "exclusive_moments_free": "true",
-  "camera_filter_config": JSON.stringify({
-    "allows_custom_filters": true,
-    "show_filter_button": true,
-    "sheet_enabled": true,
-    "open_sheet_immediately": false,
-    "can_use_all_filters": true,
-    "all_filters_free": true,
-    "is_subscriber": true,
-    "unlocked": true,
-    "allow_saving_all": true,
-    "free_filters": ["all"],
-    "holiday_filters_enabled": true,
-    "holiday_filters_free": true,
-    "sheet_filters": [
-      {
-        "title": { "en": "AI Hot Trend 🔥 (TikTok)", "vn": "AI Hot Trend 🔥 (TikTok)" },
-        "filter_ids": ["ai_anime", "ai_ghibli", "ai_vintage", "ai_cyberpunk", "ai_cartoon", "ai_tiktok_trend", "ai_glamour", "ai_sketch", "ai_y2k", "ai_polaroid", "ai_claymation", "vintage_film", "anime_art", "cyber_twodn"]
-      },
-      {
-        "title": { "en": "Two1710 VIP ✨", "vn": "twodn VIP ✨" },
-        "filter_ids": ["vintage_film", "anime_art", "cyber_twodn", "flower_crown", "princess", "disco_lights", "cutesy", "looks_maxxing"]
-      },
-      {
-        "title": { "en": "Cute ✨" },
-        "filter_ids": ["cutesy", "sticker_face", "flower_crown", "love_bug"]
-      },
-      {
-        "title": { "en": "Celebrate 🎉" },
-        "filter_ids": ["slimed", "princess", "disco_lights", "cash_money", "happy_birthday"]
-      },
-      {
-        "title": { "en": "Costumes 🎭" },
-        "filter_ids": ["wedding", "cowboy_cowgirl", "giraffe", "clown"]
-      },
-      {
-        "title": { "en": "Looks 💇" },
-        "filter_ids": ["bowling_ball", "blonde_bleached", "beard", "bob_cut", "buns", "tatted", "mohawk", "braces"]
-      },
-      {
-        "title": { "en": "Goofy 😂" },
-        "filter_ids": ["okay_wig", "influencer", "looks_maxxing", "toothless", "bye_brows"]
-      }
-    ],
-    "picker_filters": [
-      "ai_anime", "ai_ghibli", "ai_vintage", "ai_cyberpunk", "ai_cartoon", "ai_tiktok_trend", "ai_glamour", "ai_sketch", "ai_y2k", "ai_polaroid", "ai_claymation",
-      "vintage_film", "anime_art", "cyber_twodn",
-      "flower_crown", "princess", "disco_lights", "cutesy", "looks_maxxing",
-      "sticker_face", "love_bug", "slimed", "cash_money", "happy_birthday",
-      "wedding", "cowboy_cowgirl", "giraffe", "clown",
-      "bowling_ball", "blonde_bleached", "beard", "bob_cut", "buns", "tatted", "mohawk", "braces",
-      "okay_wig", "influencer", "toothless", "bye_brows"
-    ]
-  }),
   "camera_roll_preview_enabled": "true",
   "camera_roll_video_enabled": "true",
   "camera_roll_video_upload_enabled": "true",
@@ -4057,7 +1732,6 @@ const remoteEntries = {
   "widget_stale_state_enabled": "false",
   "widget_last_sent_indicator": "false",
   "widget_sync_token_reload_mode": "clearTokenNever",
-  "widget_frame_event": JSON.stringify(widgetFrameConfig),
   "live_activity_onboarding": "true",
   "live_activity_onboarding_variant": "friending",
   "register_live_activity_push_to_start_token": "true",
@@ -4111,75 +1785,264 @@ const remoteEntries = {
   "captions_enabled": "true"
 };
 
-// Gắn các phần cấu hình tùy biến vào Remote Config
-remoteEntries['feature_discovery_popup_config'] = JSON.stringify(popupConfig);
-remoteEntries['overlay_dynamic_captions'] = JSON.stringify(overlayDynamicCaptions);
-remoteEntries['overlay_items'] = JSON.stringify(overlayItems);
+// =============================================================================
+// 🖼️ PHẦN 5: NẠP TOÀN BỘ 167 KHUNG TỪ frames.json (THAY THẾ BỘ KHUNG CŨ)
+// =============================================================================
+function normalizeFramesMap(rawData) {
+  const result = {};
+  if (!rawData || typeof rawData !== "object") return result;
 
-// Gán toàn bộ vào phản hồi trả về cho ứng dụng Locket
+  for (const [id, item] of Object.entries(rawData)) {
+    if (!item || typeof item !== "object" || !item.url) continue;
+    let slots = 1;
+    if (id.startsWith("pb_khung4_")) slots = 4;
+    else if (id.startsWith("pb_khung3_")) slots = 3;
+    else if (id.startsWith("pb_khung2_")) slots = 2;
 
-// === THANH FILTER (replicate minhthoaine): objects NGAY trong camera_filter_config ===
-var __fobjs = [{"uid": "stk_rose_flower", "id": "stk_rose_flower", "name": "Ngậm Hoa Hồng", "prompt": "Show the person in the photo with the exact same pose and background, but have them with a single rose in their mouth. If no person is present in the input, do not add anything to the output.", "productUrl": null, "colors": ["#E11D48", "#FB7185"], "captureButtonColors": ["#E11D48", "#FB7185"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f339.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f339.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f339.png", "sfSymbol": "camera.macro", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f339.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f339.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f339.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f339.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_shrek_ogre", "id": "stk_shrek_ogre", "name": "Tai Ogre Shrek", "prompt": "Show the person in the photo with the exact same pose and background, but transform them into Shrek with rounded ears, and rustic clothing while preserving the pose. Keep their hairstyle, but make it look natural in the Shrek style.", "productUrl": null, "colors": ["#84CC16", "#65A30D"], "captureButtonColors": ["#84CC16", "#65A30D"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f479.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f479.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f479.png", "sfSymbol": "ear", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f479.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f479.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f479.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f479.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_superhero_cape", "id": "stk_superhero_cape", "name": "Siêu Anh Hùng", "prompt": "Show the person in the photo with the exact same pose and background, but suit them up like a superhero in a blue and red outfit with a flowing cape while keeping their pose and framing identical.", "productUrl": null, "colors": ["#DC2626", "#FBBF24"], "captureButtonColors": ["#DC2626", "#FBBF24"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9b8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9b8.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9b8.png", "sfSymbol": "shield.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9b8.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9b8.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9b8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9b8.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_spooky_ghost", "id": "stk_spooky_ghost", "name": "Bóng Ma Nhỏ", "prompt": "Show the person in the photo with the exact same pose, expression, and background, but subtly insert a realistic-looking ghost somewhere in the background. If no person is present, do not add any people to the output.", "productUrl": null, "colors": ["#38BDF8", "#818CF8"], "captureButtonColors": ["#38BDF8", "#818CF8"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f47b.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f47b.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f47b.png", "sfSymbol": "moon.stars.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f47b.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f47b.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f47b.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f47b.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_pirate_hat", "id": "stk_pirate_hat", "name": "Mũ Cướp Biển", "prompt": "Show the person in the photo with the exact same pose and background, but dress them like a pirate from Pirates of the Caribbean while keeping their pose and facial expression identical.", "productUrl": null, "colors": ["#0F172A", "#E2E8F0"], "captureButtonColors": ["#0F172A", "#E2E8F0"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/2620.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/2620.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/2620.png", "sfSymbol": "flag.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/2620.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/2620.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/2620.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/2620.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_volcano_lava", "id": "stk_volcano_lava", "name": "Núi Lửa Dung Nham", "prompt": "Show the person in the photo with the exact same pose, background, and facial expression, but replace the ground with molten lava, glowing magma cracks, and volcanic sparks while keeping them rooted to the spot. If no face is present, do not show any people in the output, only ever show people who were in the original input image.", "productUrl": null, "colors": ["#EA580C", "#EF4444"], "captureButtonColors": ["#EA580C", "#EF4444"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f30b.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f30b.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f30b.png", "sfSymbol": "flame.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f30b.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f30b.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f30b.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f30b.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_rain_storm", "id": "stk_rain_storm", "name": "Mưa Bão Sấm Sét", "prompt": "Retain the exact pose, facial features, distance, and background from the original image. Dress the subject as a character from the Wuthering Heights movie.\n\nFor Men: Dress them in the Jacob Elordi style with matching hair and outfit.\n\nFor Women: Dress them in the Margot Robbie style: A dramatic, historical-inspired red gown with a high-gloss, lacquered red skirt that is extremely voluminous and structured, forming a full bell shape from the waist down if that part is visible in the initial image. The skirt looks stiff and reflective, almost like polished vinyl. The bodice is corset-style, fitted tightly to the torso in the same glossy red material, with thin shoulder straps, a wide scoop rounded neckline, and the dress cinching the waist and creating a structured, corset-inspired silhouette WITHOUT visible boning, lacing or busks, and featuring a sheer billowing white long puffed sleeve shirt worn underneath with a scooped neckline for the white undershirt peeking out from behind the dress.\n\nConstraints: Do not modify the person's physical features, body shape, or positioning. Keep the framing and background 100% unchanged. If no person is present, return the image unaltered. Do not include Jacob Elordi or Margot Robbie themselves in the output image.", "productUrl": null, "colors": ["#3B82F6", "#6366F1"], "captureButtonColors": ["#3B82F6", "#6366F1"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f327.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f327.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f327.png", "sfSymbol": "cloud.bolt.rain.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f327.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f327.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f327.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f327.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_fortnite_llama", "id": "stk_fortnite_llama", "name": "Llama Fortnite", "prompt": "Show the person in the photo with the exact same pose, expression, and background, but make the entire scene look like it was rendered inside a video game, similar to the style of Fortnite. Show no extra overlays or text on top of the photo. If no person is present, do not add any people to the output.", "productUrl": null, "colors": ["#A855F7", "#EC4899"], "captureButtonColors": ["#A855F7", "#EC4899"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f47b.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f47b.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f47b.png", "sfSymbol": "gamecontroller.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f47b.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f47b.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f47b.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f47b.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_watercolor_art", "id": "stk_watercolor_art", "name": "Tranh Màu Nước", "prompt": "Show the person in the photo with the exact same pose, expression, and background, but render the entire scene as a watercolor painting with flowing brush strokes. If no person is present, do not add any people to the output.", "productUrl": null, "colors": ["#06B6D4", "#F43F5E"], "captureButtonColors": ["#06B6D4", "#F43F5E"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f3a8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f3a8.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f3a8.png", "sfSymbol": "paintpalette.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f3a8.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f3a8.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f3a8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f3a8.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_golden_hour", "id": "stk_golden_hour", "name": "Nắng Hoàng Hôn", "prompt": "Show the person in the photo with the exact same pose, expression, and background, but make the scene look like it was captured during peak golden hour with warm sunlight and long shadows. If no person is present, do not add any people to the output.", "productUrl": null, "colors": ["#F59E0B", "#F97316"], "captureButtonColors": ["#F59E0B", "#F97316"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f305.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f305.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f305.png", "sfSymbol": "sun.max.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f305.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f305.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f305.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f305.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_jungle_leaf", "id": "stk_jungle_leaf", "name": "Rừng Nhiệt Đới", "prompt": "Show the person in the photo with the exact same pose, background, and facial expression, but with their background surroundings overgrown with plants in a seamless way. The person and their background should remain in the same positions. If no face is present, do not show any people in the output, only ever show people who were in the original input image.", "productUrl": null, "colors": ["#16A34A", "#15803D"], "captureButtonColors": ["#16A34A", "#15803D"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f33f.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f33f.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f33f.png", "sfSymbol": "leaf.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f33f.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f33f.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f33f.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f33f.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_cute_zombie", "id": "stk_cute_zombie", "name": "Zombie Chibi", "prompt": "Show the person in the photo with the exact same pose and background, but turn them into a zombie while keeping their pose and expression identical.", "productUrl": null, "colors": ["#10B981", "#8B5CF6"], "captureButtonColors": ["#10B981", "#8B5CF6"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9df.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9df.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9df.png", "sfSymbol": "person.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9df.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9df.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9df.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9df.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_fireworks", "id": "stk_fireworks", "name": "Pháo Hoa Rực Rỡ", "prompt": "Show the person in the photo with the exact same pose and background, but fill the scene with fireworks exploding in the night sky and reflecting colorful light onto the subject. Ensure the person is in the exact same pose and positioning within the frame. If no face is present, do not show any people in the output, only ever show people who were in the original input image.", "productUrl": null, "colors": ["#EC4899", "#8B5CF6"], "captureButtonColors": ["#EC4899", "#8B5CF6"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f339.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f339.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f339.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f339.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f339.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f339.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f339.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_new_year_2026", "id": "stk_new_year_2026", "name": "Năm Mới 2026", "prompt": "Show the person in the photo with the exact same pose and background, but have them wearing decorative glasses that say Happy New Year 2026. Ensure the person is in the exact same pose and positioning within the frame. If no face is present, do not show any people in the output, only ever show people who were in the original input image.", "productUrl": null, "colors": ["#F59E0B", "#EF4444"], "captureButtonColors": ["#F59E0B", "#EF4444"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f389.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f389.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f389.png", "sfSymbol": "party.popper.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f389.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f389.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f389.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f389.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_harry_potter", "id": "stk_harry_potter", "name": "Phù Thủy Hogwarts", "prompt": "Show the person in the photo with the exact same pose and background, but show them as a character from Harry Potter wearing a robe of one of the four houes. Keep the pose and framing identical and do not change the background.", "productUrl": null, "colors": ["#740001", "#D3A625"], "captureButtonColors": ["#740001", "#D3A625"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9d9.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9d9.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9d9.png", "sfSymbol": "wand.and.stars", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9d9.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9d9.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9d9.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f9d9.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_minecraft", "id": "stk_minecraft", "name": "Minecraft 3D", "prompt": "Show the person in the photo with the exact same pose, expression, and background, but make everything in the scene look like it was created from Minecraft-style blocks and show people as Minecraft characters. If no person is present, do not add any people to the output.", "productUrl": null, "colors": ["#22C55E", "#0EA5E9"], "captureButtonColors": ["#22C55E", "#0EA5E9"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/26cf.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/26cf.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/26cf.png", "sfSymbol": "cube.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/26cf.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/26cf.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/26cf.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/26cf.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_fire_flame", "id": "stk_fire_flame", "name": "Ngọn Lửa Rực Cháy", "prompt": "Show the persons in the photo with the exact same pose and background, but with a dramatic theatrical flame effect appearing just in front of the subject's face, as if they are performing a fantasy fire-breathing act, captured with a modern iPhone camera look.\n\nThe flame should appear as a staged visual effect, suspended in front of the mouth area without showing fire originating from inside the body. Keep the effect believable and cinematic, with a bright yellow-white core, orange and red edges, subtle motion blur, and gentle heat distortion in the nearby air.\n\nAdd a soft warm glow on nearby facial features and clothing, consistent with the flame's position, while preserving the original lighting of the scene. Do not show burns, smoke inhalation, injury, pain, damage, or distress. Do not alter the person's face, expression, identity, or pose.\n\nKeep the background, framing, depth of field, and image quality identical to the original, with the flame effect appearing as a safe staged performance element captured in-camera. Do not change the overall compsition of the photo, do not add new people to the photo, only show each person in the photo one time.", "productUrl": null, "colors": ["#F97316", "#EAB308"], "captureButtonColors": ["#F97316", "#EAB308"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f525.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f525.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f525.png", "sfSymbol": "flame.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f525.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f525.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f525.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f525.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_giant_spider", "id": "stk_giant_spider", "name": "Nhện Khổng Lồ", "prompt": "Show the person in the photo with the exact same pose, expression, and background, but place a realistic spider perched on them somewhere, such as their shoulder or head. If no person is present, do not add any people to the output.", "productUrl": null, "colors": ["#334155", "#EF4444"], "captureButtonColors": ["#334155", "#EF4444"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f577.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f577.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f577.png", "sfSymbol": "ant.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f577.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f577.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f577.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f577.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_ocean_underwater", "id": "stk_ocean_underwater", "name": "Thủy Cung Đại Dương", "prompt": "Show the person in the photo with the exact same pose, background, and facial expression, but as if them and their surrounding environment was underwater. If no face is present, do not show any people in the output, only ever show people who were in the original input image.", "productUrl": null, "colors": ["#06B6D4", "#3B82F6"], "captureButtonColors": ["#06B6D4", "#3B82F6"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f30a.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f30a.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f30a.png", "sfSymbol": "drop.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f30a.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f30a.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f30a.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f30a.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "stk_ufo_alien", "id": "stk_ufo_alien", "name": "UFO & Alien", "prompt": "Show the person in the photo with the exact same pose and background, but show a subtle UFO hovering in the sky or an alien somewhere hidden somewhere in the user's background. If no face is present, do not show any people in the output, only ever show people who were in the original input image.", "productUrl": null, "colors": ["#10B981", "#8B5CF6"], "captureButtonColors": ["#10B981", "#8B5CF6"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6f8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6f8.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6f8.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6f8.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6f8.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6f8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6f8.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "frame_berry_days", "id": "frame_berry_days", "name": "Photobooth Berry Days", "category": "Photobooth", "prompt": "pb_strawberry", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "tintColor": "#FFB6C1", "colors": ["#FFB6C1", "#FF69B4"], "captureButtonColors": ["#FFB6C1", "#FF69B4"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "sfSymbol": "square.grid.2x2", "symbol": "square.grid.2x2", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "frame_happy_snap", "id": "frame_happy_snap", "name": "Photobooth Happy Snap", "category": "Photobooth", "prompt": "pb_vintage", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "tintColor": "#A8E6CF", "colors": ["#A8E6CF", "#88D49E"], "captureButtonColors": ["#A8E6CF", "#88D49E"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "sfSymbol": "square.grid.2x2", "symbol": "square.grid.2x2", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "frame_sky_diary", "id": "frame_sky_diary", "name": "Photobooth Sky Diary", "category": "Photobooth", "prompt": "pb_galaxy", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "tintColor": "#D8B4F8", "colors": ["#D8B4F8", "#C3B1E1"], "captureButtonColors": ["#D8B4F8", "#C3B1E1"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "sfSymbol": "square.grid.2x2", "symbol": "square.grid.2x2", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "photobooth_4cut", "id": "photobooth_4cut", "name": "Photobooth 4 ô", "category": "Photobooth", "prompt": "photobooth_4cut", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "tintColor": "#FFD6E0", "colors": ["#FFD6E0", "#FFE4EC"], "captureButtonColors": ["#FFD6E0", "#FFE4EC"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "sfSymbol": "square.grid.2x2", "symbol": "square.grid.2x2", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "photobooth_cute", "id": "photobooth_cute", "name": "Photobooth Cute", "category": "Photobooth", "prompt": "photobooth_cute", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f970.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f970.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f970.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f970.png", "tintColor": "#FFD6E0", "colors": ["#FFD6E0", "#FFE4EC"], "captureButtonColors": ["#FFD6E0", "#FFE4EC"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f970.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f970.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f970.png", "sfSymbol": "square.grid.2x2", "symbol": "square.grid.2x2", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "pb_holo_4cut", "id": "pb_holo_4cut", "name": "Photobooth Y2K Holo", "category": "Photobooth", "prompt": "pb_holo_4cut", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "tintColor": "#C4B5FD", "colors": ["#C4B5FD", "#E0E7FF"], "captureButtonColors": ["#C4B5FD", "#E0E7FF"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "sfSymbol": "square.grid.2x2", "symbol": "square.grid.2x2", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "pb_scrapbook_ripped_4cut", "id": "pb_scrapbook_ripped_4cut", "name": "Photobooth Scrapbook", "category": "Photobooth", "prompt": "pb_scrapbook_ripped_4cut", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "tintColor": "#D6A36A", "colors": ["#D6A36A", "#FDE68A"], "captureButtonColors": ["#D6A36A", "#FDE68A"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "sfSymbol": "square.grid.2x2", "symbol": "square.grid.2x2", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "pb_ripped_paper_4cut", "id": "pb_ripped_paper_4cut", "name": "Photobooth Ripped Paper", "category": "Photobooth", "prompt": "pb_ripped_paper_4cut", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "tintColor": "#EF4444", "colors": ["#EF4444", "#FCA5A5"], "captureButtonColors": ["#EF4444", "#FCA5A5"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "sfSymbol": "square.grid.2x2", "symbol": "square.grid.2x2", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "pb_denim_ripped_2x2", "id": "pb_denim_ripped_2x2", "name": "Photobooth Denim 4 ô", "category": "Photobooth", "prompt": "pb_denim_ripped_2x2", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "tintColor": "#38BDF8", "colors": ["#38BDF8", "#93C5FD"], "captureButtonColors": ["#38BDF8", "#93C5FD"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "sfSymbol": "square.grid.2x2", "symbol": "square.grid.2x2", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "frame_classic_pb", "id": "frame_classic_pb", "name": "Photobooth Cổ Điển", "category": "Photobooth", "prompt": "photoboot", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "tintColor": "#FF758C", "colors": ["#FF758C", "#FF7EB3"], "captureButtonColors": ["#FF758C", "#FF7EB3"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "sfSymbol": "square.grid.2x2", "symbol": "square.grid.2x2", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "khung_hello_kitty_pastel_ng_t_ng_o", "id": "khung_hello_kitty_pastel_ng_t_ng_o", "name": "Hello Kitty Ngọt Ngào", "category": "Frames", "prompt": "khung_hello_kitty_pastel_ng_t_ng_o", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "tintColor": "#FF758C", "colors": ["#FF758C", "#FF7EB3"], "captureButtonColors": ["#FF758C", "#FF7EB3"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "sfSymbol": "heart.fill", "symbol": "heart.fill", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "khung_hello_kitty_h_ng_pastel", "id": "khung_hello_kitty_h_ng_pastel", "name": "Khung Hello Kitty Hồng", "category": "Frames", "prompt": "khung_hello_kitty_h_ng_pastel", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "tintColor": "#FF758C", "colors": ["#FF758C", "#FF7EB3"], "captureButtonColors": ["#FF758C", "#FF7EB3"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "sfSymbol": "heart.fill", "symbol": "heart.fill", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "khung_kh_ng_gian_xanh_pastel", "id": "khung_kh_ng_gian_xanh_pastel", "name": "Không Gian Xanh", "category": "Frames", "prompt": "khung_kh_ng_gian_xanh_pastel", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "tintColor": "#65d9fc", "colors": ["#65d9fc", "#65d9fc"], "captureButtonColors": ["#65d9fc", "#65d9fc"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "sfSymbol": "heart.fill", "symbol": "heart.fill", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "khung_anh_o_kitty_v_sao", "id": "khung_anh_o_kitty_v_sao", "name": "Hello Kitty & Sao", "category": "Frames", "prompt": "khung_anh_o_kitty_v_sao", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "tintColor": "#780c23", "colors": ["#780c23", "#a94770"], "captureButtonColors": ["#780c23", "#a94770"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "sfSymbol": "heart.fill", "symbol": "heart.fill", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "khung_xanh_v_tay_sao_v_ng", "id": "khung_xanh_v_tay_sao_v_ng", "name": "Sao Vàng Xanh", "category": "Frames", "prompt": "khung_xanh_v_tay_sao_v_ng", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "tintColor": "#6fb1d3", "colors": ["#6fb1d3", "#cdd64c"], "captureButtonColors": ["#6fb1d3", "#cdd64c"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "sfSymbol": "heart.fill", "symbol": "heart.fill", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "sinh_nh_t_hello_kitty_ho_i_c", "id": "sinh_nh_t_hello_kitty_ho_i_c", "name": "Sinh Nhật Hello Kitty", "category": "Frames", "prompt": "sinh_nh_t_hello_kitty_ho_i_c", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "tintColor": "#FF758C", "colors": ["#FF758C", "#FF7EB3"], "captureButtonColors": ["#FF758C", "#FF7EB3"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f431.png", "sfSymbol": "heart.fill", "symbol": "heart.fill", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "pb_single_y2k_silver_holo", "id": "pb_single_y2k_silver_holo", "name": "Khung Y2K Silver Holo", "category": "Frames", "prompt": "pb_single_y2k_silver_holo", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "tintColor": "#C4B5FD", "colors": ["#C4B5FD", "#E0E7FF"], "captureButtonColors": ["#C4B5FD", "#E0E7FF"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "sfSymbol": "heart.fill", "symbol": "heart.fill", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "pb_single_denim_ripped", "id": "pb_single_denim_ripped", "name": "Khung Denim Cá Tính", "category": "Frames", "prompt": "pb_single_denim_ripped", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "tintColor": "#38BDF8", "colors": ["#38BDF8", "#93C5FD"], "captureButtonColors": ["#38BDF8", "#93C5FD"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "sfSymbol": "heart.fill", "symbol": "heart.fill", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "pb_single_film_nostalgia", "id": "pb_single_film_nostalgia", "name": "Khung Film Hoài Cổ", "category": "Frames", "prompt": "pb_single_film_nostalgia", "style": "cutout", "type": "normal", "filterType": "cutout", "overlay": true, "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "tintColor": "#D6A36A", "colors": ["#D6A36A", "#FDE68A"], "captureButtonColors": ["#D6A36A", "#FDE68A"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "sfSymbol": "heart.fill", "symbol": "heart.fill", "emoji": ""}, "outputUrl": null, "productUrl": null, "textColor": "#FFFFFF", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true}, {"uid": "stk_dio_pm2", "id": "stk_dio_pm2", "name": "Practical Magic 2", "prompt": "locket", "productUrl": null, "colors": ["#7C3AED", "#C4B5FD"], "captureButtonColors": ["#7C3AED", "#C4B5FD"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_pm2.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_pm2.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_pm2.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_pm2.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_pm2.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_pm2.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_pm2.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_looksmaxing", "id": "stk_dio_looksmaxing", "name": "Looks-Maxxing", "prompt": "looks_maxxing", "productUrl": null, "colors": ["#F59E0B", "#FDE68A"], "captureButtonColors": ["#F59E0B", "#FDE68A"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_looksmaxing.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_looksmaxing.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_looksmaxing.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_looksmaxing.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_looksmaxing.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_looksmaxing.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_looksmaxing.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_influencer", "id": "stk_dio_influencer", "name": "Influencer", "prompt": "influencer", "productUrl": null, "colors": ["#EC4899", "#F9A8D4"], "captureButtonColors": ["#EC4899", "#F9A8D4"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_influencer.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_influencer.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_influencer.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_influencer.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_influencer.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_influencer.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_influencer.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_toothless", "id": "stk_dio_toothless", "name": "Toothless", "prompt": "toothless", "productUrl": null, "colors": ["#0F172A", "#64748B"], "captureButtonColors": ["#0F172A", "#64748B"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_toothless.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_toothless.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_toothless.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_toothless.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_toothless.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_toothless.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_toothless.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_orange_wig", "id": "stk_dio_orange_wig", "name": "Okay Wig", "prompt": "okay_wig", "productUrl": null, "colors": ["#F97316", "#FDBA74"], "captureButtonColors": ["#F97316", "#FDBA74"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_orange_wig.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_orange_wig.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_orange_wig.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_orange_wig.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_orange_wig.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_orange_wig.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_orange_wig.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_bye_brows", "id": "stk_dio_bye_brows", "name": "Bye Brows", "prompt": "bye_brows", "productUrl": null, "colors": ["#A8A29E", "#E7E5E4"], "captureButtonColors": ["#A8A29E", "#E7E5E4"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_bye_brows.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bye_brows.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_bye_brows.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bye_brows.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_bye_brows.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bye_brows.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bye_brows.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_braces", "id": "stk_dio_braces", "name": "Braces", "prompt": "braces", "productUrl": null, "colors": ["#38BDF8", "#E0F2FE"], "captureButtonColors": ["#38BDF8", "#E0F2FE"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_braces.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_braces.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_braces.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_braces.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_braces.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_braces.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_braces.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_tatted", "id": "stk_dio_tatted", "name": "Tatted", "prompt": "tatted", "productUrl": null, "colors": ["#111827", "#6B7280"], "captureButtonColors": ["#111827", "#6B7280"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_tatted.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_tatted.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_tatted.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_tatted.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_tatted.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_tatted.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_tatted.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_bearded", "id": "stk_dio_bearded", "name": "Beard", "prompt": "beard", "productUrl": null, "colors": ["#78350F", "#D6A36A"], "captureButtonColors": ["#78350F", "#D6A36A"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_bearded.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bearded.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_bearded.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bearded.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_bearded.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bearded.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bearded.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_buns", "id": "stk_dio_buns", "name": "Buns", "prompt": "buns", "productUrl": null, "colors": ["#F472B6", "#FBCFE8"], "captureButtonColors": ["#F472B6", "#FBCFE8"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_buns.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_buns.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_buns.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_buns.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_buns.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_buns.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_buns.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_mohawk", "id": "stk_dio_mohawk", "name": "Mohawk", "prompt": "mohawk", "productUrl": null, "colors": ["#EF4444", "#FCA5A5"], "captureButtonColors": ["#EF4444", "#FCA5A5"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_mohawk.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_mohawk.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_mohawk.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_mohawk.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_mohawk.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_mohawk.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_mohawk.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_bob", "id": "stk_dio_bob", "name": "Bob Cut", "prompt": "bob_cut", "productUrl": null, "colors": ["#1F2937", "#9CA3AF"], "captureButtonColors": ["#1F2937", "#9CA3AF"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_bob.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bob.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_bob.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bob.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_bob.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bob.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bob.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_bowling_ball", "id": "stk_dio_bowling_ball", "name": "Bowling Ball", "prompt": "bowling_ball", "productUrl": null, "colors": ["#111827", "#4B5563"], "captureButtonColors": ["#111827", "#4B5563"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_bowling_ball.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bowling_ball.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_bowling_ball.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bowling_ball.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_bowling_ball.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bowling_ball.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bowling_ball.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_bleached_hair", "id": "stk_dio_bleached_hair", "name": "Blond & Bleached", "prompt": "blonde_bleached", "productUrl": null, "colors": ["#FACC15", "#FEF3C7"], "captureButtonColors": ["#FACC15", "#FEF3C7"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_bleached_hair.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bleached_hair.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_bleached_hair.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bleached_hair.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_bleached_hair.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bleached_hair.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bleached_hair.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_princess", "id": "stk_dio_princess", "name": "Princess", "prompt": "princess", "productUrl": null, "colors": ["#F472B6", "#FDE68A"], "captureButtonColors": ["#F472B6", "#FDE68A"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_princess.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_princess.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_princess.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_princess.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_princess.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_princess.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_princess.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_cash", "id": "stk_dio_cash", "name": "Ca$h Money", "prompt": "cash_money", "productUrl": null, "colors": ["#22C55E", "#BBF7D0"], "captureButtonColors": ["#22C55E", "#BBF7D0"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_cash.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_cash.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_cash.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_cash.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_cash.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_cash.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_cash.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_slimed", "id": "stk_dio_slimed", "name": "Slimed", "prompt": "slimed", "productUrl": null, "colors": ["#84CC16", "#D9F99D"], "captureButtonColors": ["#84CC16", "#D9F99D"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_slimed.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_slimed.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_slimed.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_slimed.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_slimed.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_slimed.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_slimed.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_happy_birthday", "id": "stk_dio_happy_birthday", "name": "Happy Birthday", "prompt": "happy_birthday", "productUrl": null, "colors": ["#F97316", "#FDE68A"], "captureButtonColors": ["#F97316", "#FDE68A"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_happy_birthday.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_happy_birthday.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_happy_birthday.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_happy_birthday.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_happy_birthday.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_happy_birthday.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_happy_birthday.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "disco_lights", "id": "disco_lights", "name": "Disco", "prompt": "Show the persons in the photo with the exact same pose and background, but with disco-style lighting effects cast across the scene, captured with a modern iPhone camera look.\n\nAdd dynamic, multicolored disco light patterns projected onto the subject and background, including soft circular light spots and scattered beams in colors like red, blue, green, and purple. The lights should appear as if coming from an off-camera rotating disco ball or party light, with varying intensity and size across the frame.\n\nEnsure the light spots wrap naturally over the contours of the face, clothing, and environment, slightly warping with surface curvature. Some lights can appear sharper while others are softly diffused depending on depth of field and distance. Include subtle motion blur or variation in brightness to suggest movement without overwhelming the image.\n\nThe lighting should interact realistically with the existing scene, blending with the original light sources rather than replacing them. Maintain proper shadow behavior and avoid flattening the subject.\n\nApply modern iPhone camera characteristics across the entire image: natural HDR, crisp subject detail, balanced highlights and shadows, and slightly vibrant but realistic colors. The disco lights should inherit this same processing so they feel captured in-camera.\n\nDo not alter the person’s face, expression, identity, or pose. Keep the background, framing, depth of field, and image quality exactly the same, with the lighting effect appearing as a natural part of the scene. Do not change the overall compsition of the photo, do not add new people to the photo, only show each person in the photo one time.", "productUrl": null, "colors": ["#8B5CF6", "#C4B5FD"], "captureButtonColors": ["#8B5CF6", "#C4B5FD"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_disco.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_disco.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_disco.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_disco.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_disco.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_disco.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_disco.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_flower_crown", "id": "stk_dio_flower_crown", "name": "Flower Crown", "prompt": "flower_crown", "productUrl": null, "colors": ["#FB7185", "#BBF7D0"], "captureButtonColors": ["#FB7185", "#BBF7D0"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_flower_crown.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_flower_crown.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_flower_crown.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_flower_crown.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_flower_crown.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_flower_crown.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_flower_crown.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_cutesy", "id": "stk_dio_cutesy", "name": "Cutesy", "prompt": "cutesy", "productUrl": null, "colors": ["#F9A8D4", "#FCE7F3"], "captureButtonColors": ["#F9A8D4", "#FCE7F3"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_cutesy.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_cutesy.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_cutesy.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_cutesy.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_cutesy.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_cutesy.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_cutesy.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_sticker_face", "id": "stk_dio_sticker_face", "name": "Sticker Face", "prompt": "sticker_face", "productUrl": null, "colors": ["#FBBF24", "#FDE68A"], "captureButtonColors": ["#FBBF24", "#FDE68A"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_sticker_face.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_sticker_face.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_sticker_face.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_sticker_face.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_sticker_face.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_sticker_face.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_sticker_face.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_love_bug", "id": "stk_dio_love_bug", "name": "Love Bug", "prompt": "love_bug", "productUrl": null, "colors": ["#F43F5E", "#FECDD3"], "captureButtonColors": ["#F43F5E", "#FECDD3"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_love_bug.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_love_bug.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_love_bug.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_love_bug.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_love_bug.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_love_bug.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_love_bug.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_cowboy", "id": "stk_dio_cowboy", "name": "Cowboy & Cowgirl", "prompt": "cowboy_cowgirl", "productUrl": null, "colors": ["#B45309", "#FDE68A"], "captureButtonColors": ["#B45309", "#FDE68A"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_cowboy.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_cowboy.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_cowboy.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_cowboy.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_cowboy.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_cowboy.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_cowboy.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_giraffe", "id": "stk_dio_giraffe", "name": "Giraffe", "prompt": "giraffe", "productUrl": null, "colors": ["#D97706", "#FDE68A"], "captureButtonColors": ["#D97706", "#FDE68A"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_giraffe.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_giraffe.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_giraffe.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_giraffe.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_giraffe.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_giraffe.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_giraffe.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_wedding", "id": "stk_dio_wedding", "name": "Wedding", "prompt": "wedding", "productUrl": null, "colors": ["#F8FAFC", "#E2E8F0"], "captureButtonColors": ["#F8FAFC", "#E2E8F0"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_wedding.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_wedding.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_wedding.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_wedding.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_wedding.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_wedding.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_wedding.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_clown", "id": "stk_dio_clown", "name": "Clown", "prompt": "clown", "productUrl": null, "colors": ["#EF4444", "#FDE68A"], "captureButtonColors": ["#EF4444", "#FDE68A"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_clown.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_clown.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_clown.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_clown.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_clown.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_clown.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_clown.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_sweat_hearts", "id": "stk_dio_sweat_hearts", "name": "Sweet Hearts", "prompt": "sweet_hearts", "productUrl": null, "colors": ["#FB7185", "#FCE7F3"], "captureButtonColors": ["#FB7185", "#FCE7F3"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_sweat_hearts.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_sweat_hearts.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_sweat_hearts.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_sweat_hearts.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_sweat_hearts.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_sweat_hearts.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_sweat_hearts.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_bearded_holiday", "id": "stk_dio_bearded_holiday", "name": "Bearded", "prompt": "bearded", "productUrl": null, "colors": ["#78350F", "#D6A36A"], "captureButtonColors": ["#78350F", "#D6A36A"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_bearded.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bearded.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_bearded.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bearded.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_bearded.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bearded.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_bearded.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_frosty", "id": "stk_dio_frosty", "name": "Frosty", "prompt": "frosty", "productUrl": null, "colors": ["#38BDF8", "#E0F2FE"], "captureButtonColors": ["#38BDF8", "#E0F2FE"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_frosty.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_frosty.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_frosty.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_frosty.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_frosty.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_frosty.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_frosty.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_elf", "id": "stk_dio_elf", "name": "Elf", "prompt": "elf_cutout", "productUrl": null, "colors": ["#16A34A", "#FACC15"], "captureButtonColors": ["#16A34A", "#FACC15"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_elf.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_elf.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_elf.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_elf.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_elf.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_elf.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_elf.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_santa", "id": "stk_dio_santa", "name": "Santa", "prompt": "santa_cutout", "productUrl": null, "colors": ["#DC2626", "#F8FAFC"], "captureButtonColors": ["#DC2626", "#F8FAFC"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_santa.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_santa.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_santa.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_santa.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_santa.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_santa.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_santa.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_easter_bunny", "id": "stk_dio_easter_bunny", "name": "Easter Bunny", "prompt": "easter_bunney_cutout", "productUrl": null, "colors": ["#F9A8D4", "#E9D5FF"], "captureButtonColors": ["#F9A8D4", "#E9D5FF"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_easter_bunny.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_easter_bunny.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_easter_bunny.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_easter_bunny.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_easter_bunny.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_easter_bunny.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_easter_bunny.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_leprechaun", "id": "stk_dio_leprechaun", "name": "Leprechaun", "prompt": "leprechaun", "productUrl": null, "colors": ["#15803D", "#FACC15"], "captureButtonColors": ["#15803D", "#FACC15"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_leprechaun.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_leprechaun.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_leprechaun.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_leprechaun.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_leprechaun.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_leprechaun.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_leprechaun.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_easter_chick", "id": "stk_dio_easter_chick", "name": "Easter Chick", "prompt": "easter_chick_cutout", "productUrl": null, "colors": ["#FACC15", "#FDE68A"], "captureButtonColors": ["#FACC15", "#FDE68A"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_easter_chick.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_easter_chick.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_easter_chick.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_easter_chick.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_easter_chick.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_easter_chick.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_easter_chick.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "stk_dio_lucky_face", "id": "stk_dio_lucky_face", "name": "Lucky Face", "prompt": "lucky_face", "productUrl": null, "colors": ["#22C55E", "#BBF7D0"], "captureButtonColors": ["#22C55E", "#BBF7D0"], "icon": {"url": "https://uplocket.io.vn/uploads/stickers/stk_dio_lucky_face.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_lucky_face.png", "remoteImage": "https://uplocket.io.vn/uploads/stickers/stk_dio_lucky_face.png", "sfSymbol": "sparkles", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_lucky_face.png", "overlayImageURL": "https://uplocket.io.vn/uploads/stickers/stk_dio_lucky_face.png", "imageUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_lucky_face.png", "iconUrl": "https://uplocket.io.vn/uploads/stickers/stk_dio_lucky_face.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout"}, {"uid": "grab_rider", "id": "grab_rider", "name": "Shipper Grab", "prompt": "Show the person in the photo with the exact same pose and background, but dress them as a Grab delivery rider wearing a bright green Grab jacket and green Grab helmet, with a motorbike beside them. Keep the face recognizable.", "productUrl": null, "colors": ["#00B14F", "#06C167"], "captureButtonColors": ["#00B14F", "#06C167"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6f5.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6f5.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6f5.png", "sfSymbol": "bicycle", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6f5.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6f5.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6f5.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6f5.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "shopee_food", "id": "shopee_food", "name": "Shipper ShopeeFood", "prompt": "Show the person in the photo with the exact same pose and background, but dress them as a ShopeeFood delivery rider in a bright orange ShopeeFood uniform and orange cap, carrying an orange delivery bag. Keep the face recognizable.", "productUrl": null, "colors": ["#EE4D2D", "#FF6633"], "captureButtonColors": ["#EE4D2D", "#FF6633"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6cd.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6cd.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6cd.png", "sfSymbol": "bag.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6cd.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6cd.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6cd.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6cd.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "be_rider", "id": "be_rider", "name": "Shipper Be", "prompt": "Show the person in the photo with the exact same pose and background, but dress them as a Be bike rider wearing a bright yellow Be jacket and yellow helmet, with a motorbike beside them. Keep the face recognizable.", "productUrl": null, "colors": ["#FFD200", "#FFC400"], "captureButtonColors": ["#FFD200", "#FFC400"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f3cd.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f3cd.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f3cd.png", "sfSymbol": "bicycle", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f3cd.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f3cd.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f3cd.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f3cd.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "xanh_sm_rider", "id": "xanh_sm_rider", "name": "Tài Xế Xanh SM", "prompt": "Show the person in the photo with the exact same pose and background, but dress them as a Xanh SM green electric taxi-bike driver in a cyan-green Xanh SM uniform and matching helmet, beside a green electric motorbike. Keep the face recognizable.", "productUrl": null, "colors": ["#00B9B4", "#1DD3C8"], "captureButtonColors": ["#00B9B4", "#1DD3C8"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/26a1.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/26a1.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/26a1.png", "sfSymbol": "leaf.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/26a1.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/26a1.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/26a1.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/26a1.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "pb_grid_4cut", "id": "pb_grid_4cut", "name": "Photobooth 4 Ô", "prompt": "photobooth 2x2 grid", "productUrl": null, "colors": ["#F472B6", "#EC4899"], "captureButtonColors": ["#F472B6", "#EC4899"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "sfSymbol": "square.grid.2x2.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f4f8.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "pb_grid_pastel", "id": "pb_grid_pastel", "name": "4 Ô Pastel", "prompt": "photobooth 2x2 pastel", "productUrl": null, "colors": ["#FBCFE8", "#F9A8D4"], "captureButtonColors": ["#FBCFE8", "#F9A8D4"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f338.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f338.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f338.png", "sfSymbol": "square.grid.2x2.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f338.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f338.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f338.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f338.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "pb_grid_black", "id": "pb_grid_black", "name": "4 Ô Đen", "prompt": "photobooth 2x2 black", "productUrl": null, "colors": ["#374151", "#111827"], "captureButtonColors": ["#374151", "#111827"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/2b1b.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/2b1b.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/2b1b.png", "sfSymbol": "square.grid.2x2.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/2b1b.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/2b1b.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/2b1b.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/2b1b.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "pb_frame_classic", "id": "pb_frame_classic", "name": "Khung Cổ Điển", "prompt": "framed photo", "productUrl": null, "colors": ["#FBBF24", "#F59E0B"], "captureButtonColors": ["#FBBF24", "#F59E0B"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "sfSymbol": "photo.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f5bc.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}, {"uid": "pb_frame_film", "id": "pb_frame_film", "name": "Khung Film", "prompt": "framed film photo", "productUrl": null, "colors": ["#6B7280", "#374151"], "captureButtonColors": ["#6B7280", "#374151"], "icon": {"url": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f39e.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f39e.png", "remoteImage": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f39e.png", "sfSymbol": "film.fill", "emoji": ""}, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f39e.png", "overlayImageURL": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f39e.png", "imageUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f39e.png", "iconUrl": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f39e.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "normal"}];
-var __fsheet = [{"id":"group_photobooth_vn","title":{"en":"Photobooth 📸","vi":"Photobooth 📸"},"filterIds":["pb_grid_4cut","pb_grid_pastel","pb_grid_black","pb_frame_classic","pb_frame_film"],"filter_ids":["pb_grid_4cut","pb_grid_pastel","pb_grid_black","pb_frame_classic","pb_frame_film"]},{"id":"group_shipper_vn","title":{"en":"Shipper & Brand VN 🛵","vi":"Shipper & Brand VN 🛵"},"filterIds":["grab_rider","shopee_food","be_rider","xanh_sm_rider"],"filter_ids":["grab_rider","shopee_food","be_rider","xanh_sm_rider"]},{"id":"group_hot_ai_3d","title":{"en":"Hiệu Ứng AI 3D Hot 🔥","vi":"Hiệu Ứng AI 3D Hot 🔥"},"filterIds":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","stk_harry_potter","stk_minecraft","stk_fire_flame","stk_giant_spider","stk_ocean_underwater","stk_ufo_alien"],"filter_ids":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","stk_harry_potter","stk_minecraft","stk_fire_flame","stk_giant_spider","stk_ocean_underwater","stk_ufo_alien"],"requires_gold":false,"requiresGold":false,"is_gold":false,"isGold":false,"unlocked":true,"is_unlocked":true,"isUnlocked":true,"free":true},{"id":"group_photobooth","title":{"en":"Khung & Photobooth 📸","vi":"Khung & Photobooth 📸"},"filterIds":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","frame_berry_days","frame_happy_snap","frame_sky_diary","photobooth_4cut","photobooth_cute","pb_holo_4cut","pb_scrapbook_ripped_4cut","pb_ripped_paper_4cut","pb_denim_ripped_2x2"],"filter_ids":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","frame_berry_days","frame_happy_snap","frame_sky_diary","photobooth_4cut","photobooth_cute","pb_holo_4cut","pb_scrapbook_ripped_4cut","pb_ripped_paper_4cut","pb_denim_ripped_2x2"],"requires_gold":false,"requiresGold":false,"is_gold":false,"isGold":false,"unlocked":true,"is_unlocked":true,"isUnlocked":true,"free":true},{"id":"group_frames","title":{"en":"Khung Viền & Hot Trend 🖼️","vi":"Khung Viền & Hot Trend 🖼️"},"filterIds":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","frame_classic_pb","khung_hello_kitty_pastel_ng_t_ng_o","khung_hello_kitty_h_ng_pastel","khung_kh_ng_gian_xanh_pastel","khung_anh_o_kitty_v_sao","khung_xanh_v_tay_sao_v_ng","sinh_nh_t_hello_kitty_ho_i_c","pb_single_y2k_silver_holo","pb_single_denim_ripped","pb_single_film_nostalgia"],"filter_ids":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","frame_classic_pb","khung_hello_kitty_pastel_ng_t_ng_o","khung_hello_kitty_h_ng_pastel","khung_kh_ng_gian_xanh_pastel","khung_anh_o_kitty_v_sao","khung_xanh_v_tay_sao_v_ng","sinh_nh_t_hello_kitty_ho_i_c","pb_single_y2k_silver_holo","pb_single_denim_ripped","pb_single_film_nostalgia"],"requires_gold":false,"requiresGold":false,"is_gold":false,"isGold":false,"unlocked":true,"is_unlocked":true,"isUnlocked":true,"free":true},{"id":"group_event","title":{"en":"Sự kiện","vi":"Sự kiện"},"filterIds":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","stk_dio_pm2"],"filter_ids":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","stk_dio_pm2"],"requires_gold":false,"requiresGold":false,"is_gold":false,"isGold":false,"unlocked":true,"is_unlocked":true,"isUnlocked":true,"free":true},{"id":"group_mischief","title":{"en":"Tinh nghịch","vi":"Tinh nghịch"},"filterIds":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","stk_dio_looksmaxing","stk_dio_influencer","stk_dio_toothless","stk_dio_orange_wig"],"filter_ids":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","stk_dio_looksmaxing","stk_dio_influencer","stk_dio_toothless","stk_dio_orange_wig"],"requires_gold":false,"requiresGold":false,"is_gold":false,"isGold":false,"unlocked":true,"is_unlocked":true,"isUnlocked":true,"free":true},{"id":"group_appearance","title":{"en":"Ngoại hình","vi":"Ngoại hình"},"filterIds":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","stk_dio_bye_brows","stk_dio_braces","stk_dio_tatted","stk_dio_bearded","stk_dio_buns","stk_dio_mohawk","stk_dio_bob","stk_dio_bowling_ball","stk_dio_bleached_hair"],"filter_ids":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","stk_dio_bye_brows","stk_dio_braces","stk_dio_tatted","stk_dio_bearded","stk_dio_buns","stk_dio_mohawk","stk_dio_bob","stk_dio_bowling_ball","stk_dio_bleached_hair"],"requires_gold":false,"requiresGold":false,"is_gold":false,"isGold":false,"unlocked":true,"is_unlocked":true,"isUnlocked":true,"free":true},{"id":"group_celebrate","title":{"en":"Ăn mừng","vi":"Ăn mừng"},"filterIds":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","stk_dio_princess","stk_dio_cash","stk_dio_slimed","stk_dio_happy_birthday","disco_lights"],"filter_ids":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","stk_dio_princess","stk_dio_cash","stk_dio_slimed","stk_dio_happy_birthday","disco_lights"],"requires_gold":false,"requiresGold":false,"is_gold":false,"isGold":false,"unlocked":true,"is_unlocked":true,"isUnlocked":true,"free":true},{"id":"group_cute","title":{"en":"Dễ thương","vi":"Dễ thương"},"filterIds":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","stk_dio_flower_crown","stk_dio_cutesy","stk_dio_sticker_face","stk_dio_love_bug"],"filter_ids":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","stk_dio_flower_crown","stk_dio_cutesy","stk_dio_sticker_face","stk_dio_love_bug"],"requires_gold":false,"requiresGold":false,"is_gold":false,"isGold":false,"unlocked":true,"is_unlocked":true,"isUnlocked":true,"free":true},{"id":"group_costume","title":{"en":"Trang phục","vi":"Trang phục"},"filterIds":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","stk_dio_cowboy","stk_dio_giraffe","stk_dio_wedding","stk_dio_clown"],"filter_ids":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","stk_dio_cowboy","stk_dio_giraffe","stk_dio_wedding","stk_dio_clown"],"requires_gold":false,"requiresGold":false,"is_gold":false,"isGold":false,"unlocked":true,"is_unlocked":true,"isUnlocked":true,"free":true},{"id":"group_holiday","title":{"en":"Ngày lễ","vi":"Ngày lễ"},"filterIds":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","stk_dio_sweat_hearts","stk_dio_bearded_holiday","stk_dio_frosty","stk_dio_elf","stk_dio_santa","stk_dio_easter_bunny","stk_dio_leprechaun","stk_dio_easter_chick","stk_dio_lucky_face"],"filter_ids":["stk_rose_flower","stk_shrek_ogre","stk_superhero_cape","stk_spooky_ghost","stk_pirate_hat","stk_volcano_lava","stk_rain_storm","stk_fortnite_llama","stk_watercolor_art","stk_golden_hour","stk_jungle_leaf","stk_cute_zombie","stk_fireworks","stk_new_year_2026","stk_dio_sweat_hearts","stk_dio_bearded_holiday","stk_dio_frosty","stk_dio_elf","stk_dio_santa","stk_dio_easter_bunny","stk_dio_leprechaun","stk_dio_easter_chick","stk_dio_lucky_face"],"requires_gold":false,"requiresGold":false,"is_gold":false,"isGold":false,"unlocked":true,"is_unlocked":true,"isUnlocked":true,"free":true}];
-var __fpick = ["pb_grid_4cut", "pb_grid_pastel", "pb_grid_black", "pb_frame_classic", "pb_frame_film", "grab_rider", "shopee_food", "be_rider", "xanh_sm_rider", "frame_berry_days", "frame_happy_snap", "frame_sky_diary", "photobooth_4cut", "photobooth_cute", "pb_holo_4cut", "pb_scrapbook_ripped_4cut", "pb_ripped_paper_4cut", "pb_denim_ripped_2x2", "frame_classic_pb", "khung_hello_kitty_pastel_ng_t_ng_o", "khung_hello_kitty_h_ng_pastel", "khung_kh_ng_gian_xanh_pastel", "khung_anh_o_kitty_v_sao", "khung_xanh_v_tay_sao_v_ng", "sinh_nh_t_hello_kitty_ho_i_c", "pb_single_y2k_silver_holo", "pb_single_denim_ripped", "pb_single_film_nostalgia", "stk_dio_pm2", "stk_dio_looksmaxing", "stk_dio_influencer", "stk_dio_toothless", "stk_dio_orange_wig", "stk_dio_bye_brows", "stk_dio_braces", "stk_dio_tatted", "stk_dio_bearded", "stk_dio_buns", "stk_dio_mohawk", "stk_dio_bob", "stk_dio_bowling_ball", "stk_dio_bleached_hair", "stk_dio_princess", "stk_dio_cash", "stk_dio_slimed", "stk_dio_happy_birthday", "disco_lights", "stk_dio_flower_crown", "stk_dio_cutesy", "stk_dio_sticker_face", "stk_dio_love_bug", "stk_dio_cowboy", "stk_dio_giraffe", "stk_dio_wedding", "stk_dio_clown", "stk_dio_sweat_hearts", "stk_dio_bearded_holiday", "stk_dio_frosty", "stk_dio_elf", "stk_dio_santa", "stk_dio_easter_bunny", "stk_dio_leprechaun", "stk_dio_easter_chick", "stk_dio_lucky_face"];
-var __cfc = {
-  showFilterButton:true, show_filter_button:true, allowsCustomFilters:true, allows_custom_filters:true,
-  referenceImageAttachmentEnabled:true, reference_image_attachment_enabled:true,
-  sheetEnabled:true, sheet_enabled:true, openSheetImmediately:false, open_sheet_immediately:false,
-  pickerFilters:__fpick, picker_filters:__fpick,
-  filterGroups:__fsheet, filter_groups:__fsheet, sheetFilters:__fsheet, sheet_filters:__fsheet,
-  remoteFilters:__fobjs, remote_filters:__fobjs, filters:__fobjs
-};
-remoteEntries["camera_filter_config"] = JSON.stringify(__cfc);
-remoteEntries["cameraFilterConfig"] = remoteEntries["camera_filter_config"];
-// ★ NGUYÊN BỘ CỜ minhthoaine (gồm GEO US — filter có thể khóa theo vùng) + gold/paywall.
-["camera_filters_enabled","camera_filter_enabled","camera_filter_sheet_enabled","camera_filter_picker_enabled",
- "holiday_filters_enabled","ai_filters_enabled","ai_filters_free","holiday_filters_free",
- "free_filters_enabled","filter_selection_enabled","camera_filter_sheet_selection_enabled","sheet_filters_selectable",
- "dismiss_filter_sheet_on_select","allows_custom_filters","all_filters_free","unlocked_filters","is_us_user",
- "is_gold","has_gold","is_gold_user","user_is_gold","gold_user","gold_active"
-].forEach(function (k) { remoteEntries[k] = "true"; });
-["camera_filter_gold_only","camera_filters_gold_only","holiday_filters_gold_only","filter_gold_only","filters_gold_only",
- "ai_filter_gold_only","ai_filters_gold_only","filter_paywall_enabled","camera_filter_paywall_enabled","filter_upsell_enabled",
- "require_gold_for_filters","require_gold_for_filter","requires_gold_for_filters","requires_gold_for_filter",
- "requires_gold_for_camera_filters","camera_filter_requires_gold","camera_filters_require_gold","ai_filter_requires_gold",
- "ai_filters_require_gold","filter_requires_gold","filters_require_gold","filtered_image_requires_gold",
- "filtered_images_require_gold","filtered_image_gold_only","filtered_images_gold_only"
-].forEach(function (k) { remoteEntries[k] = "false"; });
-remoteEntries["country_code"] = "US"; remoteEntries["region_code"] = "US";
-remoteEntries["camera_filter_max_count"] = "50"; remoteEntries["max_camera_filters"] = "50";
-remoteEntries["celebrity_filter_config"] = JSON.stringify({celebrityUid:"locket_admin_custom", cameraFilterConfig:__cfc});
-remoteEntries["cache_ttl_seconds"] = "0";
-remoteEntries["client_cache_ttl_sec"] = "0";
+    result[id] = {
+      id,
+      name: item.name || id,
+      category: item.category || "Frames",
+      url: item.url,
+      bg: item.bg || "#202020",
+      slots
+    };
+  }
+  return result;
+}
 
-Object.assign(obj.entries, remoteEntries);
+function loadCachedFrames() {
+  try {
+    const raw = typeof $persistentStore !== "undefined" ? $persistentStore.read(FRAME_CACHE_KEY) : null;
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch (_) {
+    return null;
+  }
+}
 
-// ⛔ CHỐNG MẤT ICON SAU 1 NGÀY: ép app không cache config → mỗi lần fetch đều
-// lấy bản đã vá (không bao giờ xài lại bản free cũ trong cache).
-obj.entries['cache_ttl_seconds'] = "0";
-obj.entries['client_cache_ttl_sec'] = "0";
-obj.entries['minimum_fetch_interval_seconds'] = "0";
+function saveCachedFrames(framesMap) {
+  try {
+    if (typeof $persistentStore !== "undefined") {
+      $persistentStore.write(JSON.stringify(framesMap), FRAME_CACHE_KEY);
+    }
+  } catch (_) {}
+}
 
-obj['state'] = "UPDATE";
-obj['templateVersion'] = String(Date.now());
-obj['Attention'] = "Chúc mừng bạn! Bản quyền thuộc về Two1710.";
+function getRequestedFrameId() {
+  try {
+    if (typeof $request !== "undefined" && $request && $request.url) {
+      const urlObj = new URL($request.url);
+      const qId = urlObj.searchParams.get("frameId") || urlObj.searchParams.get("frame_id") || urlObj.searchParams.get("id");
+      if (qId) return qId;
+    }
+  } catch (_) {}
 
-// TẠM: beacon RC thật giao gì (gỡ sau khi debug xong thanh filter)
-try {
-  $httpClient.post({
-    url: "https://locket-gold.locket-gold.workers.dev/capture-resp",
-    headers: { "Content-Type": "text/plain" },
-    body: JSON.stringify({
-      tag: "RC_DELIVER",
-      url: (typeof $request !== "undefined" && $request && $request.url) ? String($request.url).split("?")[0] : "",
-      entryCount: Object.keys(obj.entries || {}).length,
-      hasCFC: !!(obj.entries && obj.entries.camera_filter_config),
-      cfcLen: (obj.entries && obj.entries.camera_filter_config) ? obj.entries.camera_filter_config.length : 0,
-      hasCelebrity: !!(obj.entries && obj.entries.celebrity_filter_config),
-      hasVideoDur: !!(obj.entries && obj.entries.camera_roll_video_max_duration),
-      hasFileSize: !!(obj.entries && obj.entries.max_file_size),
-      state: obj.state,
-      keysSample: Object.keys(obj.entries || {}).filter(function (k) { return /filter|camera_roll|video/i.test(k); }).slice(0, 30)
-    })
-  }, function () { $done({ body: JSON.stringify(obj) }); });
-} catch (e) { $done({ body: JSON.stringify(obj) }); }
+  try {
+    if (typeof $response !== "undefined" && $response && $response.body) {
+      const bodyObj = JSON.parse($response.body);
+      const bId = bodyObj?.frameId || bodyObj?.frame_id || bodyObj?.selectedFrameId;
+      if (bId) return bId;
+    }
+  } catch (_) {}
+
+  return "";
+}
+
+function buildFilterConfigFromFrames(framesMap, requestedId) {
+  const allItems = Object.values(framesMap);
+  let chosenId = requestedId;
+  if (!chosenId && typeof $persistentStore !== "undefined") {
+    chosenId = $persistentStore.read(SELECTED_FRAME_KEY) || "";
+  }
+  const activeItem = (chosenId && framesMap[chosenId]) ? framesMap[chosenId] : (allItems[0] || null);
+  if (activeItem && typeof $persistentStore !== "undefined") {
+    $persistentStore.write(activeItem.id, SELECTED_FRAME_KEY);
+  }
+
+  const groupedByCategory = {};
+  const pickerIds = [];
+  const filterObjects = [];
+
+  for (const frame of allItems) {
+    pickerIds.push(frame.id);
+    if (!groupedByCategory[frame.category]) {
+      groupedByCategory[frame.category] = [];
+    }
+    groupedByCategory[frame.category].push(frame.id);
+
+    filterObjects.push({
+      uid: frame.id,
+      id: frame.id,
+      name: frame.name,
+      category: frame.category,
+      prompt: frame.id,
+      slots: frame.slots,
+      bg: frame.bg,
+      tintColor: frame.bg,
+      colors: [frame.bg, "#FFFFFF"],
+      captureButtonColors: [frame.bg, "#FFFFFF"],
+      style: "cutout",
+      type: "normal",
+      filterType: "cutout",
+      overlay: true,
+      url: frame.url,
+      frameUrl: frame.url,
+      frame_url: frame.url,
+      imageUrl: frame.url,
+      iconUrl: frame.url,
+      overlayImageUrl: frame.url,
+      overlayImageURL: frame.url,
+      icon: {
+        url: frame.url,
+        iconUrl: frame.url,
+        remoteImage: frame.url,
+        sfSymbol: frame.slots > 1 ? "square.grid.2x2.fill" : "photo.fill",
+        emoji: ""
+      },
+      outputUrl: null,
+      productUrl: null,
+      textColor: "#FFFFFF",
+      referenceImages: [],
+      requires_gold: false,
+      requiresGold: false,
+      is_gold: false,
+      isGold: false,
+      unlocked: true,
+      is_unlocked: true,
+      isUnlocked: true,
+      free: true,
+      allowsTryFilter: true,
+      allows_try_filter: true,
+      tryButtonEnabled: true,
+      try_button_enabled: true
+    });
+  }
+
+  const sheetGroups = Object.entries(groupedByCategory).map(([catName, ids], idx) => ({
+    id: `group_phutrong_${idx}`,
+    title: { en: catName, vi: catName, vn: catName },
+    filterIds: ids,
+    filter_ids: ids,
+    requires_gold: false,
+    requiresGold: false,
+    is_gold: false,
+    isGold: false,
+    unlocked: true,
+    is_unlocked: true,
+    isUnlocked: true,
+    free: true
+  }));
+
+  const currentWidgetFrame = {
+    ...widgetFrameConfig,
+    frameId: activeItem ? activeItem.id : "",
+    name: activeItem ? activeItem.name : "",
+    category: activeItem ? activeItem.category : "",
+    url: activeItem ? activeItem.url : "",
+    bg: activeItem ? activeItem.bg : "#202020",
+    slots: activeItem ? activeItem.slots : 1
+  };
+
+  const cfc = {
+    showFilterButton: true,
+    show_filter_button: true,
+    allowsCustomFilters: true,
+    allows_custom_filters: true,
+    referenceImageAttachmentEnabled: true,
+    reference_image_attachment_enabled: true,
+    sheetEnabled: true,
+    sheet_enabled: true,
+    openSheetImmediately: false,
+    open_sheet_immediately: false,
+    pickerFilters: pickerIds,
+    picker_filters: pickerIds,
+    filterGroups: sheetGroups,
+    filter_groups: sheetGroups,
+    sheetFilters: sheetGroups,
+    sheet_filters: sheetGroups,
+    remoteFilters: filterObjects,
+    remote_filters: filterObjects,
+    filters: filterObjects,
+    frames: framesMap,
+    activeFrame: activeItem
+  };
+
+  return { cfc, currentWidgetFrame, framesMap, activeItem };
+}
+
+function finalizeResponse(framesMap) {
+  const reqFrameId = getRequestedFrameId();
+  const { cfc, currentWidgetFrame, activeItem } = buildFilterConfigFromFrames(framesMap, reqFrameId);
+
+  remoteEntries["widget_frame_event"] = JSON.stringify(currentWidgetFrame);
+  remoteEntries["camera_filter_config"] = JSON.stringify(cfc);
+  remoteEntries["cameraFilterConfig"] = remoteEntries["camera_filter_config"];
+  remoteEntries["celebrity_filter_config"] = JSON.stringify({
+    celebrityUid: "truongphutrong_custom",
+    cameraFilterConfig: cfc
+  });
+  remoteEntries["frames_catalog"] = JSON.stringify({
+    total: Object.keys(framesMap).length,
+    activeFrame: activeItem,
+    frames: framesMap
+  });
+
+  [
+    "camera_filters_enabled", "camera_filter_enabled", "camera_filter_sheet_enabled", "camera_filter_picker_enabled",
+    "holiday_filters_enabled", "ai_filters_enabled", "ai_filters_free", "holiday_filters_free",
+    "free_filters_enabled", "filter_selection_enabled", "camera_filter_sheet_selection_enabled", "sheet_filters_selectable",
+    "dismiss_filter_sheet_on_select", "allows_custom_filters", "all_filters_free", "unlocked_filters", "is_us_user",
+    "is_gold", "has_gold", "is_gold_user", "user_is_gold", "gold_user", "gold_active"
+  ].forEach(function (k) { remoteEntries[k] = "true"; });
+
+  [
+    "camera_filter_gold_only", "camera_filters_gold_only", "holiday_filters_gold_only", "filter_gold_only", "filters_gold_only",
+    "ai_filter_gold_only", "ai_filters_gold_only", "filter_paywall_enabled", "camera_filter_paywall_enabled", "filter_upsell_enabled",
+    "require_gold_for_filters", "require_gold_for_filter", "requires_gold_for_filters", "requires_gold_for_filter",
+    "requires_gold_for_camera_filters", "camera_filter_requires_gold", "camera_filters_require_gold", "ai_filter_requires_gold",
+    "ai_filters_require_gold", "filter_requires_gold", "filters_require_gold", "filtered_image_requires_gold",
+    "filtered_images_require_gold", "filtered_image_gold_only", "filtered_images_gold_only"
+  ].forEach(function (k) { remoteEntries[k] = "false"; });
+
+  remoteEntries["country_code"] = "US";
+  remoteEntries["region_code"] = "US";
+  remoteEntries["camera_filter_max_count"] = String(Math.max(200, Object.keys(framesMap).length + 20));
+  remoteEntries["max_camera_filters"] = remoteEntries["camera_filter_max_count"];
+  remoteEntries["cache_ttl_seconds"] = "0";
+  remoteEntries["client_cache_ttl_sec"] = "0";
+  remoteEntries["feature_discovery_popup_config"] = JSON.stringify(popupConfig);
+  remoteEntries["overlay_dynamic_captions"] = JSON.stringify(overlayDynamicCaptions);
+  remoteEntries["overlay_items"] = JSON.stringify(overlayItems);
+
+  Object.assign(obj.entries, remoteEntries);
+  obj.entries["cache_ttl_seconds"] = "0";
+  obj.entries["client_cache_ttl_sec"] = "0";
+  obj.entries["minimum_fetch_interval_seconds"] = "0";
+
+  obj["state"] = "UPDATE";
+  obj["templateVersion"] = String(Date.now());
+  obj["Attention"] = "Configured for Trương Phú Trọng (@truongphutrong) — github.com/phutrong07";
+
+  $done({ body: JSON.stringify(obj) });
+}
+
+const cachedFrames = loadCachedFrames();
+if (typeof $httpClient !== "undefined") {
+  $httpClient.get({ url: FRAMES_SOURCE_URL, timeout: 5 }, function (err, resp, data) {
+    if (!err && data) {
+      try {
+        const parsed = JSON.parse(data);
+        const normalized = normalizeFramesMap(parsed);
+        if (Object.keys(normalized).length > 0) {
+          saveCachedFrames(normalized);
+          return finalizeResponse(normalized);
+        }
+      } catch (_) {}
+    }
+    finalizeResponse(cachedFrames || {});
+  });
+} else {
+  finalizeResponse(cachedFrames || {});
+}
